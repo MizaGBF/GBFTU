@@ -135,7 +135,8 @@ class AdvyrntureOptimizer extends ToolBase
 		{name:"Stardust Town",id:"10",combat:50,perception:47,endurance:36,affinity:58,luck:37,unlock:35},
 		{name:"Great Oarlyegrande Skydom",id:"4",combat:62,perception:42,endurance:68,affinity:55,luck:24,unlock:40},
 		{name:"Pandemonium",id:"6",combat:89,perception:61,endurance:60,affinity:55,luck:42,unlock:45},
-		{name:"Estalucia",id:"14",combat:93,perception:65,endurance:62,affinity:75,luck:45,unlock:51},
+		{name:"Ecksegrande Skydom",id:"14",combat:93,perception:65,endurance:62,affinity:75,luck:45,unlock:51},
+		{name:"Estalucia",id:"13",combat:-1,perception:-1,endurance:-1,affinity:-1,luck:-1,unlock:70},
 	]);
 	static c_helms = Object.freeze({
 		"0":{name:"",combat:0,perception:0,endurance:0,affinity:0,luck:0,skill:[0]},
