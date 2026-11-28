@@ -3,6 +3,7 @@ class AdvyrntureOptimizer extends ToolBase
 	static c_name = Object.freeze("Advyrnture");
 	static c_key = Object.freeze("advyrnture");
 	static c_storage_key = Object.freeze("gbftu-advyrnture");
+	static c_max_result = 8;
 	static c_levels = Object.freeze([
 		{combat:4,perception:2,endurance:3,affinity:5,luck:5},
 		{combat:4,perception:3,endurance:4,affinity:6,luck:6},
@@ -632,7 +633,7 @@ class AdvyrntureOptimizer extends ToolBase
 			const zone_results = results[zone.id];
 			const children = Array.from(block.children);
 			const frag = document.createDocumentFragment();
-			for(let i = 0; i < 10; ++i)
+			for(let i = 0; i < AdvyrntureOptimizer.c_max_result; ++i)
 			{
 				if(i < zone_results.length) // result exists
 				{
