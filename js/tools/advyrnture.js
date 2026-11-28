@@ -127,12 +127,15 @@ class AdvyrntureOptimizer extends ToolBase
 		{name:"Micenos Island",id:"9",combat:24,perception:22,endurance:15,affinity:16,luck:12,unlock:20},
 		{name:"Medvecia Island",id:"11",combat:25,perception:31,endurance:25,affinity:32,luck:15,unlock:23},
 		{name:"Jewel Resort Casino Liner",id:"5",combat:18,perception:16,endurance:29,affinity:42,luck:50,unlock:25},
+		{name:"Verona",id:"15",combat:20,perception:35,endurance:37,affinity:22,luck:15,unlock:27},
+		{name:"Holy Kingdom of Lumiel",id:"16",combat:33,perception:31,endurance:26,affinity:32,luck:17,unlock:27},
 		{name:"Nalhegrande Skydom",id:"3",combat:42,perception:36,endurance:35,affinity:37,luck:16,unlock:30},
 		{name:"Mysteria Academy of Magic",id:"12",combat:50,perception:37,endurance:36,affinity:47,luck:17,unlock:33},
 		{name:"Feendrache",id:"8",combat:54,perception:37,endurance:57,affinity:47,luck:18,unlock:35},
 		{name:"Stardust Town",id:"10",combat:50,perception:47,endurance:36,affinity:58,luck:37,unlock:35},
 		{name:"Great Oarlyegrande Skydom",id:"4",combat:62,perception:42,endurance:68,affinity:55,luck:24,unlock:40},
-		{name:"Pandemonium",id:"6",combat:89,perception:61,endurance:60,affinity:55,luck:42,unlock:45}
+		{name:"Pandemonium",id:"6",combat:89,perception:61,endurance:60,affinity:55,luck:42,unlock:45},
+		{name:"Estalucia",id:"14",combat:93,perception:65,endurance:62,affinity:75,luck:45,unlock:51},
 	]);
 	static c_helms = Object.freeze({
 		"0":{name:"",combat:0,perception:0,endurance:0,affinity:0,luck:0,skill:[0]},
@@ -158,7 +161,9 @@ class AdvyrntureOptimizer extends ToolBase
 		"24":{name:"Very Ordinary Sunglasses",combat:0,perception:3,endurance:0,affinity:0,luck:0,skill:[4,"Ursula"]},
 		"25":{name:"Dragon Fruit",combat:0,perception:0,endurance:0,affinity:0,luck:3,skill:[4,"Malinda"]},
 		"26":{name:"Vampire Headband",combat:0,perception:0,endurance:0,affinity:8,luck:3,skill:[1,"Medvecia Island","combat",8]},
-		"27":{name:"Sparkly Pendant",combat:4,perception:0,endurance:0,affinity:0,luck:4,skill:[5,"Phos"]}
+		"27":{name:"Sparkly Pendant",combat:4,perception:0,endurance:0,affinity:0,luck:4,skill:[5,"Phos"]},
+		"31":{name:"Incognito Newsboy Cap",combat:0,perception:7,endurance:3,affinity:0,luck:0,skill:[1,"Verona","perception",6]},
+		"32":{name:"Holy Knight Captain's Pride",combat:3,perception:0,endurance:0,affinity:9,luck:0,skill:[1,"Holy Kingdom of Lumiel","combat",7]},
 	});
 	static c_arms = Object.freeze({
 		"0":{name:"",combat:0,perception:0,endurance:0,affinity:0,luck:0,skill:[0]},
