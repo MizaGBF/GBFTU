@@ -218,7 +218,7 @@ class AdvyrntureOptimizer extends ToolBase
 		this.elements = {};
 		this.tree[0].appendChild(document.createTextNode("Set your level, buddies and equipments and this tool will suggest configurations for each zone."));
 		this.tree[0].appendChild(document.createElement("br"));
-		this.tree[0].appendChild(document.createTextNode("The top 10 results are sorted by requirements met and skill bonuses (drop boosts, huge success boosts, etc...)."));
+		this.tree[0].appendChild(document.createTextNode("The top " + AdvyrntureOptimizer.c_max_result + " results are sorted by requirements met and skill bonuses (drop boosts, huge success boosts, etc...)."));
 		this.tree[0].appendChild(document.createElement("br"));
 		
 		this.add_save_button();
@@ -390,6 +390,7 @@ class AdvyrntureOptimizer extends ToolBase
 			img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_mid/sp/vyrnsampo/assets/area/thumb/" + zone.id + ".png";
 			img.loading = "lazy";
 			img.classList.toggle("effect-dim", zone.unlock);
+			this.add_zone_stats(details, zone);
 			const block = add_to(details, "div");
 			this.elements["zone-" + zone.id] = {block:block, img:img};
 			
@@ -401,6 +402,29 @@ class AdvyrntureOptimizer extends ToolBase
 		
 		this.load();
 		this.update();
+	}
+	
+	add_zone_stats(node, zone)
+	{
+		const div = add_to(node,"div");
+		for(const [elem,icon_id] of Object.entries({combat:1,perception:3,endurance:2,affinity:4,luck:5}))
+		{
+			const icon = document.createElement("img");
+			icon.src = "assets/png/ui/advyrnture/" + icon_id + ".png"
+			div.appendChild(icon);
+			if(zone[elem] >= 0)
+			{
+				div.appendChild(document.createTextNode(zone[elem] + " "));
+			}
+			else
+			{
+				div.appendChild(document.createTextNode("? "));
+			}
+		}
+		if(zone.unlock > 0)
+		{
+			div.appendChild(document.createTextNode(" - Lvl " + zone.unlock));
+		}
 	}
 	
 	static get_tool_save_info()
