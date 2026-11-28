@@ -138,72 +138,73 @@ class AdvyrntureOptimizer extends ToolBase
 		{name:"Ecksegrande Skydom",id:"14",combat:93,perception:65,endurance:62,affinity:75,luck:45,unlock:51},
 		{name:"Estalucia",id:"13",combat:-1,perception:-1,endurance:-1,affinity:-1,luck:-1,unlock:70},
 	]);
+	// Equipment skills
+	// format: [c_skills id, args...]
+	static c_skills = Object.freeze({
+		none:0,
+		stat:1, // Stat Boost. Params: Zone name, boosted stat str, value
+		maxdrop:2, // Max drop boost. Params: Zone name
+		success:3, // Huge Success boost when stat requirements are met
+		buddy:4, // Buddy Exp boost. Params: Buddy name
+		buddyplus:5, // Buddy Exp boost and Huge Success boost. Params: Buddy name
+		stall:6 // Chance to negate stall
+	})
 	static c_helms = Object.freeze({
-		"0":{name:"",combat:0,perception:0,endurance:0,affinity:0,luck:0,skill:[0]},
-		"1":{name:"Straw Hat",combat:0,perception:0,endurance:0,affinity:3,luck:3,skill:[3]},
-		"2":{name:"Cloth Headband",combat:9,perception:0,endurance:5,affinity:0,luck:0,skill:[1,"Mysteria Academy of Magic","affinity",8]},
-		"3":{name:"Knight's Armet",combat:0,perception:6,endurance:10,affinity:0,luck:0,skill:[1,"Feendrache","endurance",10]},
-		"5":{name:"Albacore Hood",combat:0,perception:0,endurance:0,affinity:1,luck:0,skill:[2,"Western Phantagrande Skydom"]},
-		"6":{name:"Luminiera Helm",combat:2,perception:0,endurance:0,affinity:0,luck:0,skill:[1,"Western Phantagrande Skydom","endurance",2]},
-		"7":{name:"Agastia Gorget",combat:3,perception:0,endurance:1,affinity:0,luck:0,skill:[1,"Eastern Phantagrande Skydom","endurance",3]},
-		"8":{name:"Orchid's Hat",combat:0,perception:0,endurance:0,affinity:1,luck:1,skill:[2,"Eastern Phantagrande Skydom"]},
-		"10":{name:"Reinhardtzar's Eye Patch",combat:8,perception:0,endurance:4,affinity:0,luck:0,skill:[1,"Nalhegrande Skydom","combat",10]},
-		"12":{name:"Headdress of Affection",combat:0,perception:3,endurance:0,affinity:5,luck:0,skill:[2,"Nalhegrande Skydom"]},
-		"13":{name:"Blue Scarf",combat:0,perception:0,endurance:13,affinity:6,luck:0,skill:[1,"Great Oarlyegrande Skydom","endurance",12]},
-		"14":{name:"Ripe Apple",combat:0,perception:0,endurance:7,affinity:7,luck:0,skill:[6]},
-		"15":{name:"Bunny-Ear Headband",combat:0,perception:0,endurance:0,affinity:3,luck:7,skill:[1,"Jewel Resort Casino Liner","luck",10]},
-		"16":{name:"Curly Demon Horns",combat:0,perception:13,endurance:0,affinity:13,luck:0,skill:[1,"Pandemonium","luck",20]},
-		"17":{name:"Swimming Goggles",combat:0,perception:3,endurance:4,affinity:0,luck:0,skill:[1,"Alohas Super Resort","endurance",4]},
-		"19":{name:"MEOW-TRON Mask",combat:6,perception:0,endurance:0,affinity:5,luck:0,skill:[1,"Micenos Island","combat",6]},
-		"20":{name:"Cute Ribbon",combat:0,perception:8,endurance:0,affinity:0,luck:9,skill:[1,"Stardust Town","perception",12]},
-		"21":{name:"Alohas Lei",combat:0,perception:0,endurance:0,affinity:3,luck:0,skill:[4,"Joy"]},
-		"22":{name:"Bobo Mask",combat:4,perception:0,endurance:0,affinity:4,luck:0,skill:[5,"Kyuta"]},
-		"23":{name:"Cat-Ear Silk Hat",combat:0,perception:4,endurance:4,affinity:0,luck:0,skill:[5,"Young Cat"]},
-		"24":{name:"Very Ordinary Sunglasses",combat:0,perception:3,endurance:0,affinity:0,luck:0,skill:[4,"Ursula"]},
-		"25":{name:"Dragon Fruit",combat:0,perception:0,endurance:0,affinity:0,luck:3,skill:[4,"Malinda"]},
-		"26":{name:"Vampire Headband",combat:0,perception:0,endurance:0,affinity:8,luck:3,skill:[1,"Medvecia Island","combat",8]},
-		"27":{name:"Sparkly Pendant",combat:4,perception:0,endurance:0,affinity:0,luck:4,skill:[5,"Phos"]},
-		"31":{name:"Incognito Newsboy Cap",combat:0,perception:7,endurance:3,affinity:0,luck:0,skill:[1,"Verona","perception",6]},
-		"32":{name:"Holy Knight Captain's Pride",combat:3,perception:0,endurance:0,affinity:9,luck:0,skill:[1,"Holy Kingdom of Lumiel","combat",7]},
+		"0":{name:"",combat:0,perception:0,endurance:0,affinity:0,luck:0,skill:[this.c_skills.none]},
+		"1":{name:"Straw Hat",combat:0,perception:0,endurance:0,affinity:3,luck:3,skill:[this.c_skills.success]},
+		"2":{name:"Cloth Headband",combat:9,perception:0,endurance:5,affinity:0,luck:0,skill:[this.c_skills.stat,"Mysteria Academy of Magic","affinity",8]},
+		"3":{name:"Knight's Armet",combat:0,perception:6,endurance:10,affinity:0,luck:0,skill:[this.c_skills.stat,"Feendrache","endurance",10]},
+		"5":{name:"Albacore Hood",combat:0,perception:0,endurance:0,affinity:1,luck:0,skill:[this.c_skills.maxdrop,"Western Phantagrande Skydom"]},
+		"6":{name:"Luminiera Helm",combat:2,perception:0,endurance:0,affinity:0,luck:0,skill:[this.c_skills.stat,"Western Phantagrande Skydom","endurance",2]},
+		"7":{name:"Agastia Gorget",combat:3,perception:0,endurance:1,affinity:0,luck:0,skill:[this.c_skills.stat,"Eastern Phantagrande Skydom","endurance",3]},
+		"8":{name:"Orchid's Hat",combat:0,perception:0,endurance:0,affinity:1,luck:1,skill:[this.c_skills.maxdrop,"Eastern Phantagrande Skydom"]},
+		"10":{name:"Reinhardtzar's Eye Patch",combat:8,perception:0,endurance:4,affinity:0,luck:0,skill:[this.c_skills.stat,"Nalhegrande Skydom","combat",10]},
+		"12":{name:"Headdress of Affection",combat:0,perception:3,endurance:0,affinity:5,luck:0,skill:[this.c_skills.maxdrop,"Nalhegrande Skydom"]},
+		"13":{name:"Blue Scarf",combat:0,perception:0,endurance:13,affinity:6,luck:0,skill:[this.c_skills.stat,"Great Oarlyegrande Skydom","endurance",12]},
+		"14":{name:"Ripe Apple",combat:0,perception:0,endurance:7,affinity:7,luck:0,skill:[this.c_skills.stall]},
+		"15":{name:"Bunny-Ear Headband",combat:0,perception:0,endurance:0,affinity:3,luck:7,skill:[this.c_skills.stat,"Jewel Resort Casino Liner","luck",10]},
+		"16":{name:"Curly Demon Horns",combat:0,perception:13,endurance:0,affinity:13,luck:0,skill:[this.c_skills.stat,"Pandemonium","luck",20]},
+		"17":{name:"Swimming Goggles",combat:0,perception:3,endurance:4,affinity:0,luck:0,skill:[this.c_skills.stat,"Alohas Super Resort","endurance",4]},
+		"19":{name:"MEOW-TRON Mask",combat:6,perception:0,endurance:0,affinity:5,luck:0,skill:[this.c_skills.stat,"Micenos Island","combat",6]},
+		"20":{name:"Cute Ribbon",combat:0,perception:8,endurance:0,affinity:0,luck:9,skill:[this.c_skills.stat,"Stardust Town","perception",12]},
+		"21":{name:"Alohas Lei",combat:0,perception:0,endurance:0,affinity:3,luck:0,skill:[this.c_skills.buddy,"Joy"]},
+		"22":{name:"Bobo Mask",combat:4,perception:0,endurance:0,affinity:4,luck:0,skill:[this.c_skills.buddyplus,"Kyuta"]},
+		"23":{name:"Cat-Ear Silk Hat",combat:0,perception:4,endurance:4,affinity:0,luck:0,skill:[this.c_skills.buddyplus,"Young Cat"]},
+		"24":{name:"Very Ordinary Sunglasses",combat:0,perception:3,endurance:0,affinity:0,luck:0,skill:[this.c_skills.buddy,"Ursula"]},
+		"25":{name:"Dragon Fruit",combat:0,perception:0,endurance:0,affinity:0,luck:3,skill:[this.c_skills.buddy,"Malinda"]},
+		"26":{name:"Vampire Headband",combat:0,perception:0,endurance:0,affinity:8,luck:3,skill:[this.c_skills.stat,"Medvecia Island","combat",8]},
+		"27":{name:"Sparkly Pendant",combat:4,perception:0,endurance:0,affinity:0,luck:4,skill:[this.c_skills.buddyplus,"Phos"]},
+		"31":{name:"Incognito Newsboy Cap",combat:0,perception:7,endurance:3,affinity:0,luck:0,skill:[this.c_skills.stat,"Verona","perception",6]},
+		"32":{name:"Holy Knight Captain's Pride",combat:3,perception:0,endurance:0,affinity:9,luck:0,skill:[this.c_skills.stat,"Holy Kingdom of Lumiel","combat",7]},
 	});
 	static c_arms = Object.freeze({
-		"0":{name:"",combat:0,perception:0,endurance:0,affinity:0,luck:0,skill:[0]},
-		"102":{name:"Torch",combat:1,perception:0,endurance:0,affinity:0,luck:1,skill:[2,"Eastern Phantagrande Skydom"]},
-		"105":{name:"Albacore Blade",combat:1,perception:0,endurance:1,affinity:0,luck:0,skill:[2,"Western Phantagrande Skydom"]},
-		"106":{name:"Luminiera Shield",combat:0,perception:0,endurance:2,affinity:0,luck:0,skill:[1,"Western Phantagrande Skydom","combat",2]},
-		"107":{name:"Agastia Simulacrum",combat:3,perception:0,endurance:0,affinity:1,luck:0,skill:[1,"Eastern Phantagrande Skydom","perception",3]},
-		"108":{name:"Fun Adventure Map",combat:0,perception:6,endurance:3,affinity:0,luck:0,skill:[6]},
-		"110":{name:"Merkmal Fig Branch",combat:0,perception:4,endurance:0,affinity:4,luck:0,skill:[2,"Nalhegrande Skydom"]},
-		"111":{name:"Meditative Sutra",combat:0,perception:7,endurance:0,affinity:0,luck:4,skill:[1,"Nalhegrande Skydom","perception",7]},
-		"112":{name:"Giant Bone",combat:8,perception:0,endurance:0,affinity:7,luck:0,skill:[3]},
-		"113":{name:"Istavion Sword",combat:10,perception:9,endurance:0,affinity:0,luck:0,skill:[1,"Great Oarlyegrande Skydom","combat",12]},
-		"115":{name:"Empress's Whip",combat:2,perception:0,endurance:0,affinity:0,luck:8,skill:[1,"Jewel Resort Casino Liner","luck",10]},
-		"116":{name:"Demon King's Spear",combat:13,perception:0,endurance:13,affinity:0,luck:0,skill:[1,"Pandemonium","combat",25]},
-		"117":{name:"Alohas Uli Uli",combat:0,perception:0,endurance:0,affinity:5,luck:4,skill:[1,"Alohas Super Resort","endurance",4]},
-		"118":{name:"Feendrache Pennant",combat:11,perception:0,endurance:0,affinity:5,luck:0,skill:[1,"Feendrache","combat",10]},
-		"119":{name:"Cat's Tail",combat:0,perception:6,endurance:0,affinity:0,luck:4,skill:[1,"Micenos Island","perception",6]},
-		"120":{name:"Stick Horse",combat:0,perception:0,endurance:0,affinity:7,luck:9,skill:[1,"Stardust Town","affinity",10]},
-		"121":{name:"Joy's Rolling Pin",combat:4,perception:0,endurance:4,affinity:0,luck:0,skill:[5,"Joy"]},
-		"122":{name:"Fresh Cucumber",combat:0,perception:0,endurance:0,affinity:0,luck:3,skill:[4,"Kyuta"]},
-		"123":{name:"Cat Teaser",combat:0,perception:0,endurance:0,affinity:3,luck:0,skill:[4,"Young Cat"]},
-		"124":{name:"Beach Ball",combat:4,perception:0,endurance:0,affinity:0,luck:4,skill:[5,"Ursula"]},
-		"125":{name:"Vania's Bloodkin",combat:6,perception:4,endurance:0,affinity:0,luck:0,skill:[1,"Medvecia Island","perception",8]},
-		"126":{name:"Overflowing Goody Basket",combat:0,perception:4,endurance:0,affinity:0,luck:4,skill:[5,"Malinda"]},
-		"127":{name:"Codex of Mysteria",combat:5,perception:7,endurance:0,affinity:0,luck:0,skill:[1,"Mysteria Academy of Magic","affinity",8]},
-		"128":{name:"Phos's Candy Pouch",combat:0,perception:0,endurance:0,affinity:2,luck:1,skill:[4,"Phos"]},
-		"132":{name:"Lord Montague's Sword",combat:3,perception:0,endurance:8,affinity:0,luck:0,skill:[1,"Verona","combat",7]},
-		"133":{name:"Beginner Butler's Set",combat:2,perception:9,endurance:0,affinity:0,luck:0,skill:[2,"Holy Kingdom of Lumiel"]},
+		"0":{name:"",combat:0,perception:0,endurance:0,affinity:0,luck:0,skill:[this.c_skills.none]},
+		"102":{name:"Torch",combat:1,perception:0,endurance:0,affinity:0,luck:1,skill:[this.c_skills.maxdrop,"Eastern Phantagrande Skydom"]},
+		"105":{name:"Albacore Blade",combat:1,perception:0,endurance:1,affinity:0,luck:0,skill:[this.c_skills.maxdrop,"Western Phantagrande Skydom"]},
+		"106":{name:"Luminiera Shield",combat:0,perception:0,endurance:2,affinity:0,luck:0,skill:[this.c_skills.stat,"Western Phantagrande Skydom","combat",2]},
+		"107":{name:"Agastia Simulacrum",combat:3,perception:0,endurance:0,affinity:1,luck:0,skill:[this.c_skills.stat,"Eastern Phantagrande Skydom","perception",3]},
+		"108":{name:"Fun Adventure Map",combat:0,perception:6,endurance:3,affinity:0,luck:0,skill:[this.c_skills.stall]},
+		"110":{name:"Merkmal Fig Branch",combat:0,perception:4,endurance:0,affinity:4,luck:0,skill:[this.c_skills.maxdrop,"Nalhegrande Skydom"]},
+		"111":{name:"Meditative Sutra",combat:0,perception:7,endurance:0,affinity:0,luck:4,skill:[this.c_skills.stat,"Nalhegrande Skydom","perception",7]},
+		"112":{name:"Giant Bone",combat:8,perception:0,endurance:0,affinity:7,luck:0,skill:[this.c_skills.success]},
+		"113":{name:"Istavion Sword",combat:10,perception:9,endurance:0,affinity:0,luck:0,skill:[this.c_skills.stat,"Great Oarlyegrande Skydom","combat",12]},
+		"115":{name:"Empress's Whip",combat:2,perception:0,endurance:0,affinity:0,luck:8,skill:[this.c_skills.stat,"Jewel Resort Casino Liner","luck",10]},
+		"116":{name:"Demon King's Spear",combat:13,perception:0,endurance:13,affinity:0,luck:0,skill:[this.c_skills.stat,"Pandemonium","combat",25]},
+		"117":{name:"Alohas Uli Uli",combat:0,perception:0,endurance:0,affinity:5,luck:4,skill:[this.c_skills.stat,"Alohas Super Resort","endurance",4]},
+		"118":{name:"Feendrache Pennant",combat:11,perception:0,endurance:0,affinity:5,luck:0,skill:[this.c_skills.stat,"Feendrache","combat",10]},
+		"119":{name:"Cat's Tail",combat:0,perception:6,endurance:0,affinity:0,luck:4,skill:[this.c_skills.stat,"Micenos Island","perception",6]},
+		"120":{name:"Stick Horse",combat:0,perception:0,endurance:0,affinity:7,luck:9,skill:[this.c_skills.stat,"Stardust Town","affinity",10]},
+		"121":{name:"Joy's Rolling Pin",combat:4,perception:0,endurance:4,affinity:0,luck:0,skill:[this.c_skills.buddyplus,"Joy"]},
+		"122":{name:"Fresh Cucumber",combat:0,perception:0,endurance:0,affinity:0,luck:3,skill:[this.c_skills.buddy,"Kyuta"]},
+		"123":{name:"Cat Teaser",combat:0,perception:0,endurance:0,affinity:3,luck:0,skill:[this.c_skills.buddy,"Young Cat"]},
+		"124":{name:"Beach Ball",combat:4,perception:0,endurance:0,affinity:0,luck:4,skill:[this.c_skills.buddyplus,"Ursula"]},
+		"125":{name:"Vania's Bloodkin",combat:6,perception:4,endurance:0,affinity:0,luck:0,skill:[this.c_skills.stat,"Medvecia Island","perception",8]},
+		"126":{name:"Overflowing Goody Basket",combat:0,perception:4,endurance:0,affinity:0,luck:4,skill:[this.c_skills.buddyplus,"Malinda"]},
+		"127":{name:"Codex of Mysteria",combat:5,perception:7,endurance:0,affinity:0,luck:0,skill:[this.c_skills.stat,"Mysteria Academy of Magic","affinity",8]},
+		"128":{name:"Phos's Candy Pouch",combat:0,perception:0,endurance:0,affinity:2,luck:1,skill:[this.c_skills.buddy,"Phos"]},
+		"132":{name:"Lord Montague's Sword",combat:3,perception:0,endurance:8,affinity:0,luck:0,skill:[this.c_skills.stat,"Verona","combat",7]},
+		"133":{name:"Beginner Butler's Set",combat:2,perception:9,endurance:0,affinity:0,luck:0,skill:[this.c_skills.maxdrop,"Holy Kingdom of Lumiel"]},
 	});
-	/********************************************
-	Equipment skills format (Might need refactor in the future):
-	- 0 : None
-	- 1 : Stat Boost. Params: Zone name, boosted stat, value
-	- 2 : Max drop boost. Params: Zone name
-	- 3 : Huge Success boost when stat requirements are met
-	- 4 : Buddy Exp boost. Params: Buddy name
-	- 5 : Buddy Exp boost and Huge Success boost. Params: Buddy name
-	- 6 : Chance to negate stall
-	********************************************/
 	
 	constructor()
 	{
@@ -530,7 +531,7 @@ class AdvyrntureOptimizer extends ToolBase
 				{
 					switch(equip.skill[0])
 					{
-						case 1:
+						case AdvyrntureOptimizer.c_skills.stat:
 						{
 							if(zone.name == equip.skill[1])
 							{
@@ -538,7 +539,7 @@ class AdvyrntureOptimizer extends ToolBase
 							}
 							break;
 						}
-						case 2:
+						case AdvyrntureOptimizer.c_skills.maxdrop:
 						{
 							if(zone.name == equip.skill[1])
 							{
@@ -546,12 +547,12 @@ class AdvyrntureOptimizer extends ToolBase
 							}
 							break;
 						}
-						case 3:
+						case AdvyrntureOptimizer.c_skills.success:
 						{
 							boosts.req += 1;
 							break;
 						}
-						case 4:
+						case AdvyrntureOptimizer.c_skills.buddy:
 						{
 							if(buddy_names.includes(equip.skill[1]))
 							{
@@ -559,7 +560,7 @@ class AdvyrntureOptimizer extends ToolBase
 							}
 							break;
 						}
-						case 5:
+						case AdvyrntureOptimizer.c_skills.buddyplus:
 						{
 							if(buddy_names.includes(equip.skill[1]))
 							{
@@ -568,7 +569,7 @@ class AdvyrntureOptimizer extends ToolBase
 							}
 							break;
 						}
-						case 6:
+						case AdvyrntureOptimizer.c_skills.stall:
 						{
 							boosts.stall += 1;
 							break;
