@@ -274,41 +274,7 @@ class AdvyrntureOptimizer extends ToolBase
 		grid.style.gridAutoColumns = "min(95%, 140px)";
 		for(const [buddy, data] of Object.entries(AdvyrntureOptimizer.c_buddies))
 		{
-			let block = add_to(
-				grid,
-				"div",
-				{
-					cls:["tool-block", "tool-block-hover", "tool-block-active"],
-					onclick:() => {
-						this.toggle_buddy(buddy);
-					}
-				}
-			);
-			const img = add_to(
-				block,
-				"img",
-				{
-					cls:["effect-dim"],
-					title:data.name,
-					br:true
-				}
-			);
-			img.style.minWidth = "140px";
-			img.style.maxWidth = "140px";
-			img.style.height = "80px";
-			img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/vyrnsampo/assets/character/thumb/" + buddy + ".jpg";
-			img.loading = "lazy";
-			let txt = add_to(
-				block,
-				"span",
-				{
-					cls:["tool-block"],
-					innertext:"Locked"
-				}
-			);
-			txt.style.width = "100%";
-			txt.style.textAlign = "center";
-			this.elements["buddy-" + buddy] = {block:block, img:img, txt:txt};
+			this.add_buddy(grid, buddy, data);
 		}
 		add_to(this.tree[0],"hr");
 		// helmets
@@ -321,31 +287,10 @@ class AdvyrntureOptimizer extends ToolBase
 		for(const [helm, data] of Object.entries(AdvyrntureOptimizer.c_helms))
 		{
 			if(helm == "0")
+			{
 				continue;
-			let block = add_to(
-				grid,
-				"div",
-				{
-					cls:["tool-block", "tool-block-hover", "tool-block-active"],
-					onclick:() => {
-						this.toggle_equipment(helm, 0);
-					}
-				}
-			);
-			const img = add_to(
-				block,
-				"img",
-				{
-					cls:["effect-dim"],
-					title:data.name
-				}
-			);
-			img.style.minWidth = "140px";
-			img.style.maxWidth = "140px";
-			img.style.height = "80px";
-			img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/" + helm + ".jpg";
-			img.loading = "lazy";
-			this.elements["helm-" + helm] = {block:block, img:img};
+			}
+			this.add_equipment(grid, helm, data, false);
 		}
 		add_to(this.tree[0],"hr");
 		// arms
@@ -358,31 +303,10 @@ class AdvyrntureOptimizer extends ToolBase
 		for(const [arm, data] of Object.entries(AdvyrntureOptimizer.c_arms))
 		{
 			if(arm == "0")
+			{
 				continue;
-			let block = add_to(
-				grid,
-				"div",
-				{
-					cls:["tool-block", "tool-block-hover", "tool-block-active"],
-					onclick:() => {
-						this.toggle_equipment(arm, 1);
-					}
-				}
-			);
-			const img = add_to(
-				block,
-				"img",
-				{
-					cls:["effect-dim"],
-					title:data.name
-				}
-			);
-			img.style.minWidth = "140px";
-			img.style.maxWidth = "140px";
-			img.style.height = "80px";
-			img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/" + arm + ".jpg";
-			img.loading = "lazy";
-			this.elements["arm-" + arm] = {block:block, img:img};
+			}
+			this.add_equipment(grid, arm, data, true);
 		}
 		// save
 		add_to(this.tree[0],"hr");
@@ -391,18 +315,7 @@ class AdvyrntureOptimizer extends ToolBase
 		// zones
 		for(const zone of AdvyrntureOptimizer.c_zones)
 		{
-			add_to(this.tree[0],"hr");
-			let details = add_to(this.tree[0],"details");
-			let summary = add_to(details,"summary");
-			const img = add_to(summary, "img");
-			img.title = zone.name;
-			img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_mid/sp/vyrnsampo/assets/area/thumb/" + zone.id + ".png";
-			img.loading = "lazy";
-			img.classList.toggle("effect-dim", zone.unlock);
-			this.add_zone_stats(details, zone);
-			const block = add_to(details, "div");
-			this.elements["zone-" + zone.id] = {block:block, img:img};
-			
+			this.add_zone(this.tree[0], zone);
 		}
 		// save
 		add_to(this.tree[0],"hr");
@@ -411,6 +324,89 @@ class AdvyrntureOptimizer extends ToolBase
 		
 		this.load();
 		this.update();
+	}
+	
+	add_buddy(node, buddy, data)
+	{
+		const block = add_to(
+			node,
+			"div",
+			{
+				cls:["tool-block", "tool-block-hover", "tool-block-active"],
+				onclick:() => {
+					this.toggle_buddy(buddy);
+				}
+			}
+		);
+		const img = add_to(
+			block,
+			"img",
+			{
+				cls:["effect-dim"],
+				title:data.name,
+				br:true
+			}
+		);
+		img.style.minWidth = "140px";
+		img.style.maxWidth = "140px";
+		img.style.height = "80px";
+		img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/vyrnsampo/assets/character/thumb/" + buddy + ".jpg";
+		img.loading = "lazy";
+		let txt = add_to(
+			block,
+			"span",
+			{
+				cls:["tool-block"],
+				innertext:"Locked"
+			}
+		);
+		txt.style.width = "100%";
+		txt.style.textAlign = "center";
+		this.elements["buddy-" + buddy] = {block:block, img:img, txt:txt};
+	}
+	
+	add_equipment(node, equip, data, is_arm)
+	{
+		const equip_index = is_arm ? 1 : 0;
+		const block = add_to(
+			node,
+			"div",
+			{
+				cls:["tool-block", "tool-block-hover", "tool-block-active"],
+				onclick:() => {
+					this.toggle_equipment(equip, equip_index);
+				}
+			}
+		);
+		const img = add_to(
+			block,
+			"img",
+			{
+				cls:["effect-dim"],
+				title:data.name
+			}
+		);
+		img.style.minWidth = "140px";
+		img.style.maxWidth = "140px";
+		img.style.height = "80px";
+		img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/" + equip + ".jpg";
+		img.loading = "lazy";
+		this.elements[(is_arm ? "arm-" : "helm-") + equip] = {block:block, img:img};
+	}
+	
+	add_zone(node, zone)
+	{
+		add_to(node,"hr");
+		let details = add_to(node,"details");
+		let summary = add_to(details,"summary");
+		const img = add_to(summary, "img");
+		img.title = zone.name;
+		img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_mid/sp/vyrnsampo/assets/area/thumb/" + zone.id + ".png";
+		img.loading = "lazy";
+		img.classList.toggle("effect-dim", zone.unlock);
+		this.add_zone_stats(details, zone);
+		const block = add_to(details, "div");
+		this.elements["zone-" + zone.id] = {block:block, img:img};
 	}
 	
 	add_zone_stats(node, zone)
@@ -483,12 +479,22 @@ class AdvyrntureOptimizer extends ToolBase
 		const equipments = {};
 		for(const [hid, helm] of Object.entries(AdvyrntureOptimizer.c_helms))
 		{
-			if(hid != "0" && (this.data.helm[hid] ?? false) == false)
+			if(
+				hid != "0"
+				&& (this.data.helm[hid] ?? false) == false
+			)
+			{
 				continue;
+			}
 			for(const [aid, arm] of Object.entries(AdvyrntureOptimizer.c_arms))
 			{
-				if(aid != "0" && (this.data.arm[aid] ?? false) == false)
+				if(
+					aid != "0"
+					&& (this.data.arm[aid] ?? false) == false
+				)
+				{
 					continue;
+				}
 				for(let a = 0; a < kbud.length - 1; ++a)
 				{
 					for(let b = a + 1; b < kbud.length; ++b)
@@ -520,11 +526,17 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 						const buddies = [];
 						if(this.data.buddy[kbud[a]] ?? 0)
+						{
 							buddies.push(kbud[a]);
+						}
 						if(this.data.buddy[kbud[b]] ?? 0)
+						{
 							buddies.push(kbud[b]);
+						}
 						while(buddies.length < 2)
+						{
 							buddies.push(null);
+						}
 						// equipment
 						for(const s of ["combat","perception","endurance","affinity","luck"])
 						{
@@ -544,7 +556,9 @@ class AdvyrntureOptimizer extends ToolBase
 		{
 			results[zone.id] = [];
 			if(lvl + 1 < zone.unlock)
+			{
 				continue;
+			}
 			for(const equipment of Object.values(equipments))
 			{
 				const stats = { ...equipment.stats};
@@ -662,10 +676,10 @@ class AdvyrntureOptimizer extends ToolBase
 				}
 				// any flag, reduce by 1 for non equipped buddy/equipment
 				boosts.any -= (
-					+(equipment.hid == "0")
-					+(equipment.aid == "0")
-					+(equipment.bud[0] == null)
-					+(equipment.bud[1] == null)
+					+ (equipment.hid == "0")
+					+ (equipment.aid == "0")
+					+ (equipment.bud[0] == null)
+					+ (equipment.bud[1] == null)
 				);
 				results[zone.id].push({stat_met:stat_met, equipment:equipment, boosts:boosts, stats:stats});
 			}
@@ -687,53 +701,22 @@ class AdvyrntureOptimizer extends ToolBase
 					div.style.marginLeft = "2px";
 					div.style.marginRight = "2px";
 					div.style.marginTop = "2px";
-					let img = add_to(div, "img");
-					img.loading = "lazy";
-					if(ref.equipment.hid == "0")
+					for(const [eid, is_arm] of [[ref.equipment.hid, false], [ref.equipment.aid, true]])
 					{
-						img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/empty_1.jpg";
+						const img = add_to(div, "img");
+						img.loading = "lazy";
+						img.src = this.get_equipment_url(eid, is_arm);
+						img.style.width = "60px";
 					}
-					else
-					{
-						img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/" + ref.equipment.hid + ".jpg";
-					}
-					img.style.width = "60px";
-					img = add_to(div, "img");
-					img.loading = "lazy";
-					if(ref.equipment.aid == "0")
-					{
-						img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/empty_2.jpg";
-					}
-					else
-					{
-						img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/" + ref.equipment.aid + ".jpg";
-					}
-					img.style.width = "60px";
 					add_to(div, "br");
-					img = add_to(div, "img");
-					img.loading = "lazy";
-					if(ref.equipment.bud[0] == null)
+					for(let i = 0; i < 2; ++i)
 					{
-						img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/vyrnsampo/assets/character/thumb/empty.jpg";
+						const img = add_to(div, "img");
+						img.loading = "lazy";
+						img.src = this.get_buddy_url(ref.equipment.bud[i]);
+						img.style.width = "120px";
+						add_to(div, "br");
 					}
-					else
-					{
-						img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/vyrnsampo/assets/character/thumb/" + ref.equipment.bud[0] + ".jpg";
-					}
-					img.style.width = "120px";
-					add_to(div, "br");
-					img = add_to(div, "img");
-					img.loading = "lazy";
-					if(ref.equipment.bud[1] == null)
-					{
-						img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/vyrnsampo/assets/character/thumb/empty.jpg";
-					}
-					else
-					{
-						img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/vyrnsampo/assets/character/thumb/" + ref.equipment.bud[1] + ".jpg";
-					}
-					img.style.width = "120px";
-					add_to(div, "br");
 					let txt = add_to(
 						div,
 						"span",
@@ -749,48 +732,41 @@ class AdvyrntureOptimizer extends ToolBase
 				{
 					const nodes = children[i].children;
 					// children list: img img br img br img br span
-					let new_url; // only update src if needed
-					if(ref.equipment.hid == "0")
+					let new_url;
+					for(let i = 0; i < nodes.length; ++i)
 					{
-						new_url = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/empty_1.jpg";
-					}
-					else
-					{
-						new_url = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/" + ref.equipment.hid + ".jpg";
-					}
-					if(nodes[0].src != new_url)
-						nodes[0].src = new_url;
-					if(ref.equipment.aid == "0")
-					{
-						new_url = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/empty_2.jpg";
-					}
-					else
-					{
-						new_url = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/" + ref.equipment.aid + ".jpg";
-					}
-					if(nodes[1].src != new_url)
-						nodes[1].src = new_url;
-					if(ref.equipment.bud[0] == null)
-					{
-						new_url = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/vyrnsampo/assets/character/thumb/empty.jpg";
-					}
-					else
-					{
-						new_url = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/vyrnsampo/assets/character/thumb/" + ref.equipment.bud[0] + ".jpg";
-					}
-					if(nodes[3].src != new_url)
-						nodes[3].src = new_url;
-					if(ref.equipment.bud[1] == null)
-					{
-						new_url = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/vyrnsampo/assets/character/thumb/empty.jpg";
-					}
-					else
-					{
-						new_url = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/vyrnsampo/assets/character/thumb/" + ref.equipment.bud[1] + ".jpg";
-					}
-					if(nodes[5].src != new_url)
-					{
-						nodes[5].src = new_url;
+						switch(i)
+						{
+							case 0:
+							{
+								new_url = this.get_equipment_url(ref.equipment.hid, false);
+								break;
+							}
+							case 1:
+							{
+								new_url = this.get_equipment_url(ref.equipment.aid, true);
+								break;
+							}
+							case 3:
+							{
+								new_url = this.get_buddy_url(ref.equipment.bud[0]);
+								break;
+							}
+							case 5:
+							{
+								new_url = this.get_buddy_url(ref.equipment.bud[1]);
+								break;
+							}
+							default:
+							{
+								continue;
+							}
+						}
+						// only update src if needed
+						if(nodes[i].src != new_url)
+						{
+							nodes[i].src = new_url;
+						}
 					}
 					nodes[7].innerText = "" + ref.stat_met + " / 5";
 				}
@@ -812,6 +788,30 @@ class AdvyrntureOptimizer extends ToolBase
 					}
 				}
 			});
+		}
+	}
+	
+	get_equipment_url(equip_id, is_arm)
+	{
+		if(equip_id == "0")
+		{
+			return "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/empty_" + (is_arm ? 2 : 1) + ".jpg";
+		}
+		else
+		{
+			return "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/" + equip_id + ".jpg";
+		}
+	}
+	
+	get_buddy_url(buddy_id)
+	{
+		if(buddy_id == null)
+		{
+			return "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/vyrnsampo/assets/character/thumb/empty.jpg";
+		}
+		else
+		{
+			return "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/vyrnsampo/assets/character/thumb/" + buddy_id + ".jpg";
 		}
 	}
 	
