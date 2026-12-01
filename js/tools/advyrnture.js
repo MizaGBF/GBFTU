@@ -54,7 +54,8 @@ class AdvyrntureOptimizer extends ToolBase
 		{combat:49,perception:45,endurance:50,affinity:52,luck:22},
 		{combat:49,perception:47,endurance:50,affinity:52,luck:23},
 		{combat:51,perception:47,endurance:50,affinity:54,luck:23},
-		{combat:54,perception:50,endurance:53,affinity:57,luck:24}
+		{combat:54,perception:50,endurance:53,affinity:57,luck:24},
+		{combat:54,perception:52,endurance:55,affinity:57,luck:25}
 	]);
 	static c_buddies = Object.freeze({
 		"1": {
@@ -137,7 +138,7 @@ class AdvyrntureOptimizer extends ToolBase
 		{name:"Great Oarlyegrande Skydom",id:"4",combat:62,perception:42,endurance:68,affinity:55,luck:24,unlock:40},
 		{name:"Pandemonium",id:"6",combat:89,perception:61,endurance:60,affinity:55,luck:42,unlock:45},
 		{name:"Ecksegrande Skydom",id:"14",combat:93,perception:65,endurance:62,affinity:75,luck:45,unlock:51},
-		{name:"Estalucia",id:"13",combat:-1,perception:-1,endurance:-1,affinity:-1,luck:-1,unlock:70},
+		{name:"Estalucia",id:"13",combat:110,perception:105,endurance:107,affinity:100,luck:45,unlock:70},
 	]);
 	// Equipment skills
 	// format: [c_skills id, args...]
@@ -145,10 +146,11 @@ class AdvyrntureOptimizer extends ToolBase
 		none:0,
 		stat:1, // Stat Boost. Params: Zone name, boosted stat str, value
 		maxdrop:2, // Max drop boost. Params: Zone name
-		success:3, // Huge Success boost when stat requirements are met
-		buddy:4, // Buddy Exp boost. Params: Buddy name
-		buddyplus:5, // Buddy Exp boost and Huge Success boost. Params: Buddy name
-		stall:6 // Chance to negate stall
+		success:3, // Huge Success boost when stat requirements are met. Params: Zone name (optional)
+		successplus:4, // Higher Huge Success boost. Params: Zone name (optional)
+		buddy:5, // Buddy Exp boost. Params: Buddy name
+		buddyplus:6, // Buddy Exp boost and Huge Success boost. Params: Buddy name
+		stall:7 // Chance to negate stall
 	})
 	static c_helms = Object.freeze({
 		"0":{name:"",combat:0,perception:0,endurance:0,affinity:0,luck:0,skill:[this.c_skills.none]},
@@ -175,12 +177,16 @@ class AdvyrntureOptimizer extends ToolBase
 		"25":{name:"Dragon Fruit",combat:0,perception:0,endurance:0,affinity:0,luck:3,skill:[this.c_skills.buddy,"Malinda"]},
 		"26":{name:"Vampire Headband",combat:0,perception:0,endurance:0,affinity:8,luck:3,skill:[this.c_skills.stat,"Medvecia Island","combat",8]},
 		"27":{name:"Sparkly Pendant",combat:4,perception:0,endurance:0,affinity:0,luck:4,skill:[this.c_skills.buddyplus,"Phos"]},
+		"28":{name:"Pop's glasses",combat:0,perception:19,endurance:0,affinity:17,luck:0,skill:[this.c_skills.success,"Estalucia"]},
+		"29":{name:"Gentleman's Jabot",combat:10,perception:0,endurance:0,affinity:17,luck:0,skill:[this.c_skills.stat,"Ecksegrande Skydom","perception",15]},
+		"30":{name:"Matagot Crown",combat:0,perception:0,endurance:12,affinity:0,luck:12,skill:[this.c_skills.maxdrop,"Ecksegrande Skydom"]},
 		"31":{name:"Incognito Newsboy Cap",combat:0,perception:7,endurance:3,affinity:0,luck:0,skill:[this.c_skills.stat,"Verona","perception",6]},
 		"32":{name:"Holy Knight Captain's Pride",combat:3,perception:0,endurance:0,affinity:9,luck:0,skill:[this.c_skills.stat,"Holy Kingdom of Lumiel","combat",7]},
 	});
 	static c_arms = Object.freeze({
 		"0":{name:"",combat:0,perception:0,endurance:0,affinity:0,luck:0,skill:[this.c_skills.none]},
 		"102":{name:"Torch",combat:1,perception:0,endurance:0,affinity:0,luck:1,skill:[this.c_skills.maxdrop,"Eastern Phantagrande Skydom"]},
+		"103":{name:"Traveller's Sword",combat:19,perception:0,endurance:11,affinity:0,luck:0,skill:[this.c_skills.successplus]},
 		"105":{name:"Albacore Blade",combat:1,perception:0,endurance:1,affinity:0,luck:0,skill:[this.c_skills.maxdrop,"Western Phantagrande Skydom"]},
 		"106":{name:"Luminiera Shield",combat:0,perception:0,endurance:2,affinity:0,luck:0,skill:[this.c_skills.stat,"Western Phantagrande Skydom","combat",2]},
 		"107":{name:"Agastia Simulacrum",combat:3,perception:0,endurance:0,affinity:1,luck:0,skill:[this.c_skills.stat,"Eastern Phantagrande Skydom","perception",3]},
@@ -203,6 +209,9 @@ class AdvyrntureOptimizer extends ToolBase
 		"126":{name:"Overflowing Goody Basket",combat:0,perception:4,endurance:0,affinity:0,luck:4,skill:[this.c_skills.buddyplus,"Malinda"]},
 		"127":{name:"Codex of Mysteria",combat:5,perception:7,endurance:0,affinity:0,luck:0,skill:[this.c_skills.stat,"Mysteria Academy of Magic","affinity",8]},
 		"128":{name:"Phos's Candy Pouch",combat:0,perception:0,endurance:0,affinity:2,luck:1,skill:[this.c_skills.buddy,"Phos"]},
+		"129":{name:"Speaker's Staff",combat:20,perception:16,endurance:0,affinity:0,luck:0,skill:[this.c_skills.maxdrop,"Estalucia"]},
+		"130":{name:"Whirly Pinwheel",combat:0,perception:12,endurance:0,affinity:16,luck:0,skill:[this.c_skills.stat,"Ecksegrande Skydom","luck",10]},
+		"131":{name:"Apple-Crested Oar",combat:0,perception:0,endurance:14,affinity:10,luck:0,skill:[this.c_skills.maxdrop,"Ecksegrande Skydom"]},
 		"132":{name:"Lord Montague's Sword",combat:3,perception:0,endurance:8,affinity:0,luck:0,skill:[this.c_skills.stat,"Verona","combat",7]},
 		"133":{name:"Beginner Butler's Set",combat:2,perception:9,endurance:0,affinity:0,luck:0,skill:[this.c_skills.maxdrop,"Holy Kingdom of Lumiel"]},
 	});
@@ -574,7 +583,18 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 						case AdvyrntureOptimizer.c_skills.success:
 						{
-							boosts.req += 1;
+							if(equip.skill.length == 1 || zone.name == equip.skill[1])
+							{
+								boosts.req += 1;
+							}
+							break;
+						}
+						case AdvyrntureOptimizer.c_skills.successplus:
+						{
+							if(equip.skill.length == 1 || zone.name == equip.skill[1])
+							{
+								boosts.req += 1.5;
+							}
 							break;
 						}
 						case AdvyrntureOptimizer.c_skills.buddy:
