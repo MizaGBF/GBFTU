@@ -707,6 +707,11 @@ class AdvyrntureOptimizer extends ToolBase
 						img.loading = "lazy";
 						img.src = this.get_equipment_url(eid, is_arm);
 						img.style.width = "60px";
+						img.title = (
+							is_arm
+							? AdvyrntureOptimizer.c_arms[eid].name
+							: AdvyrntureOptimizer.c_helms[eid].name
+						);
 					}
 					add_to(div, "br");
 					for(let i = 0; i < 2; ++i)
@@ -715,6 +720,11 @@ class AdvyrntureOptimizer extends ToolBase
 						img.loading = "lazy";
 						img.src = this.get_buddy_url(ref.equipment.bud[i]);
 						img.style.width = "120px";
+						img.title = (
+							ref.equipment.bud[i] != null
+							? AdvyrntureOptimizer.c_buddies[ref.equipment.bud[i]].name
+							: ""
+						);
 						add_to(div, "br");
 					}
 					let txt = add_to(
@@ -733,6 +743,7 @@ class AdvyrntureOptimizer extends ToolBase
 					const nodes = children[i].children;
 					// children list: img img br img br img br span
 					let new_url;
+					let new_title;
 					for(let i = 0; i < nodes.length; ++i)
 					{
 						switch(i)
@@ -740,21 +751,33 @@ class AdvyrntureOptimizer extends ToolBase
 							case 0:
 							{
 								new_url = this.get_equipment_url(ref.equipment.hid, false);
+								new_title = AdvyrntureOptimizer.c_helms[ref.equipment.hid].name;
 								break;
 							}
 							case 1:
 							{
 								new_url = this.get_equipment_url(ref.equipment.aid, true);
+								new_title = AdvyrntureOptimizer.c_arms[ref.equipment.aid].name;
 								break;
 							}
 							case 3:
 							{
 								new_url = this.get_buddy_url(ref.equipment.bud[0]);
+								new_title = (
+									ref.equipment.bud[0] != null
+									? AdvyrntureOptimizer.c_buddies[ref.equipment.bud[0]].name
+									: ""
+								);
 								break;
 							}
 							case 5:
 							{
 								new_url = this.get_buddy_url(ref.equipment.bud[1]);
+								new_title = (
+									ref.equipment.bud[1] != null
+									? AdvyrntureOptimizer.c_buddies[ref.equipment.bud[1]].name
+									: ""
+								);
 								break;
 							}
 							default:
@@ -766,6 +789,7 @@ class AdvyrntureOptimizer extends ToolBase
 						if(nodes[i].src != new_url)
 						{
 							nodes[i].src = new_url;
+							nodes[i].title = new_title;
 						}
 					}
 					nodes[7].innerText = "" + ref.stat_met + " / 5";
