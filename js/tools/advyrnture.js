@@ -819,16 +819,33 @@ class AdvyrntureOptimizer extends ToolBase
 	{
 		let diff = b.stat_met - a.stat_met;
 		if(diff != 0)
+		{
 			return diff;
+		}
 		// inverted, lesser is better
 		diff =  +a.equipment.bmax[0] + a.equipment.bmax[1] - (+b.equipment.bmax[0] + b.equipment.bmax[1]);
 		if(diff != 0)
+		{
 			return diff;
+		}
 		diff = (
-			b.boosts.success + b.boosts.req + b.boosts.any + (b.stat_met == 5 ? b.boosts.exp + b.boosts.maxdrop : 0)
-			- (a.boosts.success + a.boosts.req + a.boosts.any + (a.stat_met == 5 ? a.boosts.exp + a.boosts.maxdrop : 0))
+			b.boosts.success + b.boosts.req + b.boosts.any
+			- (a.boosts.success + a.boosts.req + a.boosts.any)
 		);
-		return diff;
+		if(a.stat_met == 5) // a.stat_met == b.stat_met at this point
+		{
+			// prioritize exp and maxdrop
+			diff += (
+				b.boosts.exp + b.boosts.maxdrop
+				- (a.boosts.exp + a.boosts.maxdrop)
+			);
+		}
+		else
+		{
+			// prioritize non-stall
+			diff += (b.boosts.stall - a.boosts.stall) * 3;
+		}
+		return Math.sign(diff);
 	}
 	
 	get_top_results(items)
