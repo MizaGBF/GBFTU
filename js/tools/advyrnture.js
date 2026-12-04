@@ -498,6 +498,7 @@ class AdvyrntureOptimizer extends ToolBase
 			this.elements["buddy-"+id].txt.innerText = "Locked";
 		}
 		this.set_save_pending(true);
+		this.precompute_buddy();
 		this.update();
 	}
 	
@@ -511,7 +512,6 @@ class AdvyrntureOptimizer extends ToolBase
 		this.data[key][id] = !this.data[key][id];
 		this.elements[key+"-"+id].img.classList.toggle("effect-dim", !this.data[key][id]);
 		this.set_save_pending(true);
-		this.precompute_buddy();
 		this.update();
 	}
 	
@@ -846,7 +846,7 @@ class AdvyrntureOptimizer extends ToolBase
 						);
 						add_to(div, "br");
 					}
-					let txt = add_to(
+					const txt = add_to(
 						div,
 						"span",
 						{
@@ -854,6 +854,7 @@ class AdvyrntureOptimizer extends ToolBase
 							innerhtml:ref.stat_str
 						}
 					);
+					txt.style.minHeight = "24px";
 					txt.style.width = "120px";
 					txt.style.textAlign = "center";
 				}
