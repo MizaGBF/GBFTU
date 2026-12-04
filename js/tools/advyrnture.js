@@ -1076,7 +1076,7 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 					}
 					// add missing buddies
-					for(const id of Object.values(AdvyrntureOptimizer.c_buddy_ids)
+					for(const id of Object.values(AdvyrntureOptimizer.c_buddy_ids))
 					{
 						const sid = "" + id;
 						if(!(sid in this.data.buddy))
