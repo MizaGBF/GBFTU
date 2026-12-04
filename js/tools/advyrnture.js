@@ -4,6 +4,14 @@ class AdvyrntureOptimizer extends ToolBase
 	static c_key = Object.freeze("advyrnture");
 	static c_storage_key = Object.freeze("gbftu-advyrnture");
 	static c_max_result = 8;
+	static c_stat_icons = Object.freeze({
+		// match asset icons
+		combat:1,
+		perception:3,
+		endurance:2,
+		affinity:4,
+		luck:5
+	});
 	static c_levels = Object.freeze([
 		{combat:4,perception:2,endurance:3,affinity:5,luck:5},
 		{combat:4,perception:3,endurance:4,affinity:6,luck:6},
@@ -417,7 +425,7 @@ class AdvyrntureOptimizer extends ToolBase
 	add_zone_stats(node, zone)
 	{
 		const div = add_to(node,"div");
-		for(const [elem,icon_id] of Object.entries({combat:1,perception:3,endurance:2,affinity:4,luck:5}))
+		for(const [elem,icon_id] of Object.entries(AdvyrntureOptimizer.c_stat_icons))
 		{
 			const icon = document.createElement("img");
 			icon.src = "assets/png/ui/advyrnture/" + icon_id + ".png"
@@ -736,13 +744,16 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 					}
 				}
-				let stat_met = (
-					(stats.combat >= zone.combat)
-					+ (stats.perception >= zone.perception)
-					+ (stats.endurance >= zone.endurance)
-					+ (stats.affinity >= zone.affinity)
-					+ (stats.luck >= zone.luck)
-				);
+				let stat_met = 0;
+				let stat_str = "";
+				for(const [stat_key, icon_id] of Object.entries(AdvyrntureOptimizer.c_stat_icons))
+				{
+					if(stats[stat_key] >= zone[stat_key])
+					{
+						++stat_met;
+						stat_str += '<img src="assets/png/ui/advyrnture/' + icon_id + '.png">';
+					}
+				}
 				// reset req is stat requirements aren't met
 				if(stat_met < 5)
 				{
@@ -765,7 +776,7 @@ class AdvyrntureOptimizer extends ToolBase
 				);
 				this.try_insert_result(
 					results[zone.id],
-					{stat_met:stat_met, equipment:equipment, boosts:boosts, stats:stats}
+					{stat_met:stat_met, equipment:equipment, boosts:boosts, stats:stats, stat_str:stat_str}
 				);
 			}
 		}
@@ -816,7 +827,7 @@ class AdvyrntureOptimizer extends ToolBase
 						"span",
 						{
 							cls:["tool-block"],
-							innertext:"" + ref.stat_met + " / 5"
+							innerhtml:ref.stat_str
 						}
 					);
 					txt.style.width = "120px";
@@ -876,7 +887,10 @@ class AdvyrntureOptimizer extends ToolBase
 							nodes[i].title = new_title;
 						}
 					}
-					nodes[7].innerText = "" + ref.stat_met + " / 5";
+					if(nodes[7].innerHTML != ref.stat_str)
+					{
+						nodes[7].innerHTML = ref.stat_str;
+					}
 				}
 			}
 			update_next_frame(() => {
