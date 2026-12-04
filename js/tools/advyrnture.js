@@ -1075,8 +1075,15 @@ class AdvyrntureOptimizer extends ToolBase
 								break;
 						}
 					}
-					this.data.buddy["5"] = 0; // Malinda
-					this.data.buddy["6"] = 0; // Phos
+					// add missing buddies
+					for(const id of Object.values(AdvyrntureOptimizer.c_buddy_ids)
+					{
+						const sid = "" + id;
+						if(!(sid in this.data.buddy))
+						{
+							this.data.buddy[sid] = 0;
+						}
+					}
 				}
 				for(const [buddy, bprogress] of Object.entries(this.data.buddy))
 				{
