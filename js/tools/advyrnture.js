@@ -57,6 +57,7 @@ class AdvyrntureOptimizer extends ToolBase
 		{combat:54,perception:50,endurance:53,affinity:57,luck:24},
 		{combat:54,perception:52,endurance:55,affinity:57,luck:25}
 	]);
+	static c_buddy_maxlevel = 10;
 	static c_buddies = Object.freeze({
 		"1": {
 			name: "Joy",
@@ -223,6 +224,8 @@ class AdvyrntureOptimizer extends ToolBase
 		this.tree.push(add_to(null, "div", {
 			cls:["tab-content", "container"]
 		}));
+		this.equipments = [];
+		this.precompute_equipments();
 		this.data = {version:2,lvl:1,buddy:{},helm:{},arm:{}};
 		this.elements = {};
 		this.tree[0].appendChild(document.createTextNode("Set your level, buddies and equipments and this tool will suggest configurations for each zone."));
@@ -323,6 +326,8 @@ class AdvyrntureOptimizer extends ToolBase
 		add_to(this.tree[0],"br");
 		
 		this.load();
+		this.buddies = [];
+		this.precompute_buddy();
 		this.update();
 	}
 	
@@ -444,7 +449,9 @@ class AdvyrntureOptimizer extends ToolBase
 	toggle_buddy(id)
 	{
 		if(!(id in this.data.buddy))
+		{
 			this.data.buddy[id] = 0;
+		}
 		this.data.buddy[id] = (this.data.buddy[id] + 1) % AdvyrntureOptimizer.c_buddies[id].stats.length;
 		if(this.data.buddy[id])
 		{
@@ -464,11 +471,128 @@ class AdvyrntureOptimizer extends ToolBase
 	{
 		const key = type == 0 ? "helm" : "arm";
 		if(!(id in this.data[key]))
+		{
 			this.data[key][id] = false;
+		}
 		this.data[key][id] = !this.data[key][id];
 		this.elements[key+"-"+id].img.classList.toggle("effect-dim", !this.data[key][id]);
 		this.set_save_pending(true);
+		this.precompute_buddy();
 		this.update();
+	}
+	
+	precompute_buddy()
+	{
+		const buddies = [];
+		const kbud = Object.keys(AdvyrntureOptimizer.c_buddies);
+		let has_any = false;
+		for(let a = 0; a < kbud.length; ++a)
+		{
+			const alvl = this.data.buddy[kbud[a]] ?? 0;
+			if(alvl == 0)
+			{
+				continue;
+			}
+			const aid = a + 1;
+			const amax = alvl == AdvyrntureOptimizer.c_buddy_maxlevel;
+			for(let b = a + 1; b < kbud.length; ++b)
+			{
+				const blvl = this.data.buddy[kbud[b]] ?? 0;
+				if(blvl == 0)
+				{
+					continue;
+				}
+				const bid = b + 1;
+				const bmax = blvl == AdvyrntureOptimizer.c_buddy_maxlevel;
+				// lower id on the left
+				// and b is always greater than a
+				const skid = JSON.stringify(parseInt(bid) * 100 + parseInt(aid));
+				buddies.push(
+					{
+						ids:[aid, bid],
+						names:[
+							AdvyrntureOptimizer.c_buddies[kbud[a]].name,
+							AdvyrntureOptimizer.c_buddies[kbud[b]].name
+						],
+						max:[amax, bmax],
+						combat:(
+							(AdvyrntureOptimizer.c_buddies[kbud[a]].stats[alvl].combat ?? 0)
+							+ (AdvyrntureOptimizer.c_buddies[kbud[b]].stats[blvl].combat ?? 0)
+						),
+						perception:(
+							(AdvyrntureOptimizer.c_buddies[kbud[a]].stats[alvl].perception ?? 0)
+							+ (AdvyrntureOptimizer.c_buddies[kbud[b]].stats[blvl].perception ?? 0)
+						),
+						endurance:(
+							(AdvyrntureOptimizer.c_buddies[kbud[a]].stats[alvl].endurance ?? 0)
+							+ (AdvyrntureOptimizer.c_buddies[kbud[b]].stats[blvl].endurance ?? 0)
+						),
+						affinity:(
+							(AdvyrntureOptimizer.c_buddies[kbud[a]].stats[alvl].affinity ?? 0)
+							+ (AdvyrntureOptimizer.c_buddies[kbud[b]].stats[blvl].affinity ?? 0)
+						),
+						luck:(
+							(AdvyrntureOptimizer.c_buddies[kbud[a]].stats[alvl].luck ?? 0)
+							+ (AdvyrntureOptimizer.c_buddies[kbud[b]].stats[blvl].luck ?? 0)
+						),
+						skill:(AdvyrntureOptimizer.c_buddy_skill[skid] ?? null)
+					}
+				);
+			}
+			buddies.push(
+				{
+					ids:[aid, null],
+					names:[
+						AdvyrntureOptimizer.c_buddies[kbud[a]].name,
+						null
+					],
+					max:[amax, true],
+					combat:(AdvyrntureOptimizer.c_buddies[kbud[a]].stats[alvl].combat ?? 0),
+					perception:(AdvyrntureOptimizer.c_buddies[kbud[a]].stats[alvl].perception ?? 0),
+					endurance:(AdvyrntureOptimizer.c_buddies[kbud[a]].stats[alvl].endurance ?? 0),
+					affinity:(AdvyrntureOptimizer.c_buddies[kbud[a]].stats[alvl].affinity ?? 0),
+					luck:(AdvyrntureOptimizer.c_buddies[kbud[a]].stats[alvl].luck ?? 0),
+					skill:null
+				}
+			);
+		}
+		buddies.push(
+			{
+				ids:[null, null],
+				names:[null, null],
+				max:[true, true],
+				combat:0,
+				perception:0,
+				endurance:0,
+				affinity:0,
+				luck:0,
+				skill:null
+			}
+		);
+		this.buddies = buddies;
+	}
+	
+	precompute_equipments()
+	{
+		this.equipments = [];
+		for(const [hid, helm] of Object.entries(AdvyrntureOptimizer.c_helms))
+		{
+			for(const [aid, arm] of Object.entries(AdvyrntureOptimizer.c_arms))
+			{
+				this.equipments.push(
+					{
+						helm:hid,
+						arm:aid,
+						combat:helm.combat + arm.combat,
+						perception:helm.perception + arm.perception,
+						endurance:helm.endurance + arm.endurance,
+						affinity:helm.affinity + arm.affinity,
+						luck:helm.luck + arm.luck,
+						skills:[helm.skill, arm.skill]
+					}
+				);
+			}
+		}
 	}
 	
 	update()
@@ -477,77 +601,42 @@ class AdvyrntureOptimizer extends ToolBase
 		const kbud = Object.keys(AdvyrntureOptimizer.c_buddies);
 		// build equipments combos
 		const equipments = {};
-		for(const [hid, helm] of Object.entries(AdvyrntureOptimizer.c_helms))
+		for(const equip of this.equipments)
 		{
+			// check if equipment combo is available
 			if(
-				hid != "0"
-				&& (this.data.helm[hid] ?? false) == false
+				(
+					equip.helm != "0"
+					&& (this.data.helm[equip.helm] ?? false) == false
+				)
+				|| (
+					equip.arm != "0"
+					&& (this.data.arm[equip.arm] ?? false) == false
+				)
 			)
 			{
 				continue;
 			}
-			for(const [aid, arm] of Object.entries(AdvyrntureOptimizer.c_arms))
+			for(const buddypair of this.buddies)
 			{
-				if(
-					aid != "0"
-					&& (this.data.arm[aid] ?? false) == false
-				)
-				{
-					continue;
-				}
-				for(let a = 0; a < kbud.length - 1; ++a)
-				{
-					for(let b = a + 1; b < kbud.length; ++b)
-					{
-						const stats = { ...AdvyrntureOptimizer.c_levels[lvl]};
-						const buddy_maxlvl = [false, false];
-						// buddy stats
-						for(const e of [a, b])
-						{
-							const bprogress = this.data.buddy[kbud[e]] ?? 0;
-							if(bprogress)
-							{
-								for(const [sk_key, value] of Object.entries(AdvyrntureOptimizer.c_buddies[kbud[e]].stats[bprogress]))
-								{
-									if(sk_key != "lvl")
-									{
-										stats[sk_key] += value;
-									}
-									else
-									{
-										buddy_maxlvl[e == a ? 0 : 1] = value == 10;
-									}
-								}
-							}
-							else // set to true for locked buddies
-							{
-								buddy_maxlvl[e == a ? 0 : 1] = true;
-							}
-						}
-						const buddies = [];
-						if(this.data.buddy[kbud[a]] ?? 0)
-						{
-							buddies.push(kbud[a]);
-						}
-						if(this.data.buddy[kbud[b]] ?? 0)
-						{
-							buddies.push(kbud[b]);
-						}
-						while(buddies.length < 2)
-						{
-							buddies.push(null);
-						}
-						// equipment
-						for(const s of ["combat","perception","endurance","affinity","luck"])
-						{
-							stats[s] += helm[s];
-							stats[s] += arm[s];
-						}
-						// store
-						const key = ""+aid+"-"+hid+"-"+buddies[0]+"-"+buddies[1];
-						equipments[key] = {hid:hid, aid:aid, bud:buddies, stats:stats, bmax:buddy_maxlvl};
-					}
-				}
+				const stats = { ...AdvyrntureOptimizer.c_levels[lvl]};
+				stats.combat += buddypair.combat + equip.combat;
+				stats.perception += buddypair.perception + equip.perception;
+				stats.endurance += buddypair.endurance + equip.endurance;
+				stats.affinity += buddypair.affinity + equip.affinity;
+				stats.luck += buddypair.luck + equip.luck;
+				// store
+				const key = ""+equip.arm+"-"+equip.helm+"-"+buddypair.ids[0]+"-"+buddypair.ids[1];
+				equipments[key] = {
+					hid:equip.helm,
+					aid:equip.arm,
+					bud:buddypair.ids,
+					budnames:buddypair.names,
+					budskill:buddypair.skill,
+					equipskills:equip.skills,
+					stats:stats,
+					bmax:buddypair.max
+				};
 			}
 		}
 		// check for each zones
@@ -571,25 +660,22 @@ class AdvyrntureOptimizer extends ToolBase
 				- any: Flag used for when no equipment is used or buddy
 				*/
 				const boosts = {maxdrop:0,success:0,req:0,stall:0,exp:0,any:0};
-				const buddy_names = [
-					(equipment.bud[0] == null) ? null : AdvyrntureOptimizer.c_buddies[equipment.bud[0]].name,
-					(equipment.bud[1] == null) ? null : AdvyrntureOptimizer.c_buddies[equipment.bud[1]].name
-				];
-				for(const equip of [AdvyrntureOptimizer.c_helms[equipment.hid], AdvyrntureOptimizer.c_arms[equipment.aid]])
+				const buddy_names = equipment.budnames;
+				for(const skill of equipment.equipskills)
 				{
-					switch(equip.skill[0])
+					switch(skill[0])
 					{
 						case AdvyrntureOptimizer.c_skills.stat:
 						{
-							if(zone.name == equip.skill[1])
+							if(zone.name == skill[1])
 							{
-								stats[equip.skill[2]] += equip.skill[3];
+								stats[skill[2]] += skill[3];
 							}
 							break;
 						}
 						case AdvyrntureOptimizer.c_skills.maxdrop:
 						{
-							if(zone.name == equip.skill[1])
+							if(zone.name == skill[1])
 							{
 								boosts.maxdrop += 1;
 							}
@@ -597,7 +683,7 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 						case AdvyrntureOptimizer.c_skills.success:
 						{
-							if(equip.skill.length == 1 || zone.name == equip.skill[1])
+							if(skill.length == 1 || zone.name == skill[1])
 							{
 								boosts.req += 1;
 							}
@@ -605,7 +691,7 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 						case AdvyrntureOptimizer.c_skills.successplus:
 						{
-							if(equip.skill.length == 1 || zone.name == equip.skill[1])
+							if(skill.length == 1 || zone.name == skill[1])
 							{
 								boosts.req += 1.5;
 							}
@@ -613,7 +699,7 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 						case AdvyrntureOptimizer.c_skills.buddy:
 						{
-							if(buddy_names.includes(equip.skill[1]))
+							if(buddy_names.includes(skill[1]))
 							{
 								boosts.exp += 1;
 							}
@@ -621,7 +707,7 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 						case AdvyrntureOptimizer.c_skills.buddyplus:
 						{
-							if(buddy_names.includes(equip.skill[1]))
+							if(buddy_names.includes(skill[1]))
 							{
 								boosts.exp += 1;
 								boosts.success += 1;
@@ -635,37 +721,33 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 					}
 				}
-				// buddy skills
-				if(equipment.bud[0] != null && equipment.bud[1] != null)
+				// apply buddy skill
+				if(equipment.budskill != null && equipment.budskill.zone == zone.id)
 				{
-					const bsk_id = JSON.stringify(parseInt(equipment.bud[0]) * 100 + parseInt(equipment.bud[1]));
-					if(bsk_id in AdvyrntureOptimizer.c_buddy_skill)
+					for(const [skill_key, value] of Object.entries(equipment.budskill))
 					{
-						if(AdvyrntureOptimizer.c_buddy_skill[bsk_id].zone == zone.id)
+						if(skill_key != "zone")
 						{
-							for(const [skill_key, value] of Object.entries(AdvyrntureOptimizer.c_buddy_skill[bsk_id]))
+							boosts[skill_key] += value;
+							if(skill_key == "exp") // bonus for non max level
 							{
-								if(skill_key != "zone")
-								{
-									boosts[skill_key] += value;
-									if(skill_key == "exp") // bonus for non max level
-									{
-										boosts.exp += +(!equipment.bmax[0]) + (!equipment.bmax[1]);
-									}
-								}
+								boosts.exp += +(!equipment.bmax[0]) + (!equipment.bmax[1]);
 							}
 						}
 					}
 				}
-				let stat_met = 0;
-				for(const s of ["combat","perception","endurance","affinity","luck"])
-				{
-					if(stats[s] >= zone[s])
-						++stat_met;
-				}
+				let stat_met = (
+					(stats.combat >= zone.combat)
+					+ (stats.perception >= zone.perception)
+					+ (stats.endurance >= zone.endurance)
+					+ (stats.affinity >= zone.affinity)
+					+ (stats.luck >= zone.luck)
+				);
 				// reset req is stat requirements aren't met
 				if(stat_met < 5)
+				{
 					boosts.req = 0;
+				}
 				// give slight priority to not max-level buddies
 				for(let i = 0; i < 2; ++i)
 				{
@@ -681,9 +763,11 @@ class AdvyrntureOptimizer extends ToolBase
 					+ (equipment.bud[0] == null)
 					+ (equipment.bud[1] == null)
 				);
-				results[zone.id].push({stat_met:stat_met, equipment:equipment, boosts:boosts, stats:stats});
+				this.try_insert_result(
+					results[zone.id],
+					{stat_met:stat_met, equipment:equipment, boosts:boosts, stats:stats}
+				);
 			}
-			results[zone.id] = this.get_top_results(results[zone.id]);
 		}
 		for(const zone of AdvyrntureOptimizer.c_zones)
 		{
@@ -869,47 +953,53 @@ class AdvyrntureOptimizer extends ToolBase
 			// prioritize non-stall
 			diff += (b.boosts.stall - a.boosts.stall) * 3;
 		}
-		return Math.sign(diff);
+		return diff;
 	}
 	
-	get_top_results(items)
+	try_insert_result(results, item)
 	{
-		const results = [];
-		for(let i = 0; i < items.length; i++)
+		if(AdvyrntureOptimizer.c_max_result <= 0)
 		{
-			const item = items[i];
-			// if results if full (at length as defined in c_max_result)
-			// skip if it's worse than the last result
-			if(
-				results.length === AdvyrntureOptimizer.c_max_result
-				&& this.compare_result(item, results[AdvyrntureOptimizer.c_max_result - 1]) >= 0
-			)
+			return;
+		}
+
+		// if results if full (at length as defined in c_max_result)
+		// skip if it's worse than the last result
+		if(
+			results.length === AdvyrntureOptimizer.c_max_result
+			&& this.compare_result(item, results[AdvyrntureOptimizer.c_max_result - 1]) >= 0
+		)
+		{
+			return;
+		}
+
+		// find insertion index using binary search
+		let low = 0;
+		let high = results.length;
+		while(low < high)
+		{
+			const mid = (low + high) >>> 1;
+			if(this.compare_result(item, results[mid]) < 0)
 			{
-				continue;
+				high = mid;
 			}
-			
-			// find insertion index using binary search
-			let low = 0;
-			let high = results.length;
-			while(low < high)
+			else
 			{
-				const mid = (low + high) >>> 1;
-				if(this.compare_result(item, results[mid]) < 0)
-				{
-					high = mid;
-				}
-				else
-				{
-					low = mid + 1;
-				}
-			}
-			results.splice(low, 0, item);
-			if(results.length > AdvyrntureOptimizer.c_max_result)
-			{
-				results.pop();
+				low = mid + 1;
 			}
 		}
-		return results;
+
+		// if index is at or beyond maxResult, do not add it
+		if(low >= AdvyrntureOptimizer.c_max_result)
+		{
+			return;
+		}
+
+		results.splice(low, 0, item);
+		if(results.length > AdvyrntureOptimizer.c_max_result)
+		{
+			results.pop();
+		}
 	}
 	
 	load()
