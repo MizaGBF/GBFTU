@@ -66,6 +66,14 @@ class AdvyrntureOptimizer extends ToolBase
 		{combat:54,perception:52,endurance:55,affinity:57,luck:25}
 	]);
 	static c_buddy_maxlevel = 10;
+	static c_buddy_ids = Object.freeze({
+		joy:1,
+		kyuta:2,
+		cat:3,
+		ursula:4,
+		malinda:5,
+		phos:6
+	});
 	static c_buddies = Object.freeze({
 		"1": {
 			name: "Joy",
@@ -122,32 +130,50 @@ class AdvyrntureOptimizer extends ToolBase
 			]
 		}
 	});
+	static c_zone_ids = Object.freeze({
+		west_phanta:1,
+		east_phanta:2,
+		nalhe:3,
+		oarlye:4,
+		casino:5,
+		pandemonium:6,
+		alohas:7,
+		feendrache:8,
+		micenos:9,
+		stardust:10,
+		medvecia:11,
+		mysteria:12,
+		estalucia:13,
+		eckse:14,
+		verona:15,
+		lumiel:16,
+	});
 	static c_buddy_skill = Object.freeze({
-		"102":{zone:"3", success:1, stall:2},
-		"103":{zone:"9", success:1, stall:2},
-		"106":{zone:"7", exp:1},
-		"204":{zone:"1", maxdrop:1},
-		"305":{zone:"10", exp:1},
-		"306":{zone:"5", maxdrop:1},
-		"405":{zone:"11", maxdrop:1},
+		"102":{zone:this.c_zone_ids.nalhe, success:1, stall:2},
+		"103":{zone:this.c_zone_ids.micenos, success:1, stall:2},
+		"106":{zone:this.c_zone_ids.alohas, exp:1},
+		"204":{zone:this.c_zone_ids.west_phanta, maxdrop:1},
+		"305":{zone:this.c_zone_ids.stardust, exp:1},
+		"306":{zone:this.c_zone_ids.casino, maxdrop:1},
+		"405":{zone:this.c_zone_ids.medvecia, maxdrop:1},
 	});
 	static c_zones = Object.freeze([
-		{name:"Western Phantagrande Skydom",id:"1",combat:4,perception:2,endurance:3,affinity:5,luck:5,unlock:0},
-		{name:"Eastern Phantagrande Skydom",id:"2",combat:5,perception:5,endurance:7,affinity:5,luck:2,unlock:5},
-		{name:"Alohas Super Resort",id:"7",combat:11,perception:10,endurance:16,affinity:19,luck:10,unlock:15},
-		{name:"Micenos Island",id:"9",combat:24,perception:22,endurance:15,affinity:16,luck:12,unlock:20},
-		{name:"Medvecia Island",id:"11",combat:25,perception:31,endurance:25,affinity:32,luck:15,unlock:23},
-		{name:"Jewel Resort Casino Liner",id:"5",combat:18,perception:16,endurance:29,affinity:42,luck:50,unlock:25},
-		{name:"Verona",id:"15",combat:20,perception:35,endurance:37,affinity:22,luck:15,unlock:27},
-		{name:"Holy Kingdom of Lumiel",id:"16",combat:33,perception:31,endurance:26,affinity:32,luck:17,unlock:27},
-		{name:"Nalhegrande Skydom",id:"3",combat:42,perception:36,endurance:35,affinity:37,luck:16,unlock:30},
-		{name:"Mysteria Academy of Magic",id:"12",combat:50,perception:37,endurance:36,affinity:47,luck:17,unlock:33},
-		{name:"Feendrache",id:"8",combat:54,perception:37,endurance:57,affinity:47,luck:18,unlock:35},
-		{name:"Stardust Town",id:"10",combat:50,perception:47,endurance:36,affinity:58,luck:37,unlock:35},
-		{name:"Great Oarlyegrande Skydom",id:"4",combat:62,perception:42,endurance:68,affinity:55,luck:24,unlock:40},
-		{name:"Pandemonium",id:"6",combat:89,perception:61,endurance:60,affinity:55,luck:42,unlock:45},
-		{name:"Ecksegrande Skydom",id:"14",combat:93,perception:65,endurance:62,affinity:75,luck:45,unlock:51},
-		{name:"Estalucia",id:"13",combat:110,perception:105,endurance:107,affinity:100,luck:45,unlock:70},
+		{name:"Western Phantagrande Skydom",id:this.c_zone_ids.west_phanta,combat:4,perception:2,endurance:3,affinity:5,luck:5,unlock:0},
+		{name:"Eastern Phantagrande Skydom",id:this.c_zone_ids.east_phanta,combat:5,perception:5,endurance:7,affinity:5,luck:2,unlock:5},
+		{name:"Alohas Super Resort",id:this.c_zone_ids.alohas,combat:11,perception:10,endurance:16,affinity:19,luck:10,unlock:15},
+		{name:"Micenos Island",id:this.c_zone_ids.micenos,combat:24,perception:22,endurance:15,affinity:16,luck:12,unlock:20},
+		{name:"Medvecia Island",id:this.c_zone_ids.medvecia,combat:25,perception:31,endurance:25,affinity:32,luck:15,unlock:23},
+		{name:"Jewel Resort Casino Liner",id:this.c_zone_ids.casino,combat:18,perception:16,endurance:29,affinity:42,luck:50,unlock:25},
+		{name:"Verona",id:this.c_zone_ids.verona,combat:20,perception:35,endurance:37,affinity:22,luck:15,unlock:27},
+		{name:"Holy Kingdom of Lumiel",id:this.c_zone_ids.lumiel,combat:33,perception:31,endurance:26,affinity:32,luck:17,unlock:27},
+		{name:"Nalhegrande Skydom",id:this.c_zone_ids.nalhe,combat:42,perception:36,endurance:35,affinity:37,luck:16,unlock:30},
+		{name:"Mysteria Academy of Magic",id:this.c_zone_ids.mysteria,combat:50,perception:37,endurance:36,affinity:47,luck:17,unlock:33},
+		{name:"Feendrache",id:this.c_zone_ids.feendrache,combat:54,perception:37,endurance:57,affinity:47,luck:18,unlock:35},
+		{name:"Stardust Town",id:this.c_zone_ids.stardust,combat:50,perception:47,endurance:36,affinity:58,luck:37,unlock:35},
+		{name:"Great Oarlyegrande Skydom",id:this.c_zone_ids.oarlye,combat:62,perception:42,endurance:68,affinity:55,luck:24,unlock:40},
+		{name:"Pandemonium",id:this.c_zone_ids.pandemonium,combat:89,perception:61,endurance:60,affinity:55,luck:42,unlock:45},
+		{name:"Ecksegrande Skydom",id:this.c_zone_ids.eckse,combat:93,perception:65,endurance:62,affinity:75,luck:45,unlock:51},
+		{name:"Estalucia",id:this.c_zone_ids.estalucia,combat:110,perception:105,endurance:107,affinity:100,luck:45,unlock:70},
 	]);
 	// Equipment skills
 	// format: [c_skills id, args...]
@@ -164,65 +190,65 @@ class AdvyrntureOptimizer extends ToolBase
 	static c_helms = Object.freeze({
 		"0":{name:"",combat:0,perception:0,endurance:0,affinity:0,luck:0,skill:[this.c_skills.none]},
 		"1":{name:"Straw Hat",combat:0,perception:0,endurance:0,affinity:3,luck:3,skill:[this.c_skills.success]},
-		"2":{name:"Cloth Headband",combat:9,perception:0,endurance:5,affinity:0,luck:0,skill:[this.c_skills.stat,"Mysteria Academy of Magic","affinity",8]},
-		"3":{name:"Knight's Armet",combat:0,perception:6,endurance:10,affinity:0,luck:0,skill:[this.c_skills.stat,"Feendrache","endurance",10]},
-		"5":{name:"Albacore Hood",combat:0,perception:0,endurance:0,affinity:1,luck:0,skill:[this.c_skills.maxdrop,"Western Phantagrande Skydom"]},
-		"6":{name:"Luminiera Helm",combat:2,perception:0,endurance:0,affinity:0,luck:0,skill:[this.c_skills.stat,"Western Phantagrande Skydom","endurance",2]},
-		"7":{name:"Agastia Gorget",combat:3,perception:0,endurance:1,affinity:0,luck:0,skill:[this.c_skills.stat,"Eastern Phantagrande Skydom","endurance",3]},
-		"8":{name:"Orchid's Hat",combat:0,perception:0,endurance:0,affinity:1,luck:1,skill:[this.c_skills.maxdrop,"Eastern Phantagrande Skydom"]},
-		"10":{name:"Reinhardtzar's Eye Patch",combat:8,perception:0,endurance:4,affinity:0,luck:0,skill:[this.c_skills.stat,"Nalhegrande Skydom","combat",10]},
-		"12":{name:"Headdress of Affection",combat:0,perception:3,endurance:0,affinity:5,luck:0,skill:[this.c_skills.maxdrop,"Nalhegrande Skydom"]},
-		"13":{name:"Blue Scarf",combat:0,perception:0,endurance:13,affinity:6,luck:0,skill:[this.c_skills.stat,"Great Oarlyegrande Skydom","endurance",12]},
+		"2":{name:"Cloth Headband",combat:9,perception:0,endurance:5,affinity:0,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.mysteria,"affinity",8]},
+		"3":{name:"Knight's Armet",combat:0,perception:6,endurance:10,affinity:0,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.feendrache,"endurance",10]},
+		"5":{name:"Albacore Hood",combat:0,perception:0,endurance:0,affinity:1,luck:0,skill:[this.c_skills.maxdrop,this.c_zone_ids.west_phanta]},
+		"6":{name:"Luminiera Helm",combat:2,perception:0,endurance:0,affinity:0,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.west_phanta,"endurance",2]},
+		"7":{name:"Agastia Gorget",combat:3,perception:0,endurance:1,affinity:0,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.east_phanta,"endurance",3]},
+		"8":{name:"Orchid's Hat",combat:0,perception:0,endurance:0,affinity:1,luck:1,skill:[this.c_skills.maxdrop,this.c_zone_ids.east_phanta]},
+		"10":{name:"Reinhardtzar's Eye Patch",combat:8,perception:0,endurance:4,affinity:0,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.nalhe,"combat",10]},
+		"12":{name:"Headdress of Affection",combat:0,perception:3,endurance:0,affinity:5,luck:0,skill:[this.c_skills.maxdrop,this.c_zone_ids.nalhe]},
+		"13":{name:"Blue Scarf",combat:0,perception:0,endurance:13,affinity:6,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.oarlye,"endurance",12]},
 		"14":{name:"Ripe Apple",combat:0,perception:0,endurance:7,affinity:7,luck:0,skill:[this.c_skills.stall]},
-		"15":{name:"Bunny-Ear Headband",combat:0,perception:0,endurance:0,affinity:3,luck:7,skill:[this.c_skills.stat,"Jewel Resort Casino Liner","luck",10]},
-		"16":{name:"Curly Demon Horns",combat:0,perception:13,endurance:0,affinity:13,luck:0,skill:[this.c_skills.stat,"Pandemonium","luck",20]},
-		"17":{name:"Swimming Goggles",combat:0,perception:3,endurance:4,affinity:0,luck:0,skill:[this.c_skills.stat,"Alohas Super Resort","endurance",4]},
-		"19":{name:"MEOW-TRON Mask",combat:6,perception:0,endurance:0,affinity:5,luck:0,skill:[this.c_skills.stat,"Micenos Island","combat",6]},
-		"20":{name:"Cute Ribbon",combat:0,perception:8,endurance:0,affinity:0,luck:9,skill:[this.c_skills.stat,"Stardust Town","perception",12]},
-		"21":{name:"Alohas Lei",combat:0,perception:0,endurance:0,affinity:3,luck:0,skill:[this.c_skills.buddy,"Joy"]},
-		"22":{name:"Bobo Mask",combat:4,perception:0,endurance:0,affinity:4,luck:0,skill:[this.c_skills.buddyplus,"Kyuta"]},
-		"23":{name:"Cat-Ear Silk Hat",combat:0,perception:4,endurance:4,affinity:0,luck:0,skill:[this.c_skills.buddyplus,"Young Cat"]},
-		"24":{name:"Very Ordinary Sunglasses",combat:0,perception:3,endurance:0,affinity:0,luck:0,skill:[this.c_skills.buddy,"Ursula"]},
-		"25":{name:"Dragon Fruit",combat:0,perception:0,endurance:0,affinity:0,luck:3,skill:[this.c_skills.buddy,"Malinda"]},
-		"26":{name:"Vampire Headband",combat:0,perception:0,endurance:0,affinity:8,luck:3,skill:[this.c_skills.stat,"Medvecia Island","combat",8]},
-		"27":{name:"Sparkly Pendant",combat:4,perception:0,endurance:0,affinity:0,luck:4,skill:[this.c_skills.buddyplus,"Phos"]},
-		"28":{name:"Pop's glasses",combat:0,perception:19,endurance:0,affinity:17,luck:0,skill:[this.c_skills.success,"Estalucia"]},
-		"29":{name:"Gentleman's Jabot",combat:10,perception:0,endurance:0,affinity:17,luck:0,skill:[this.c_skills.stat,"Ecksegrande Skydom","perception",15]},
-		"30":{name:"Matagot Crown",combat:0,perception:0,endurance:12,affinity:0,luck:12,skill:[this.c_skills.maxdrop,"Ecksegrande Skydom"]},
-		"31":{name:"Incognito Newsboy Cap",combat:0,perception:7,endurance:3,affinity:0,luck:0,skill:[this.c_skills.stat,"Verona","perception",6]},
-		"32":{name:"Holy Knight Captain's Pride",combat:3,perception:0,endurance:0,affinity:9,luck:0,skill:[this.c_skills.stat,"Holy Kingdom of Lumiel","combat",7]},
+		"15":{name:"Bunny-Ear Headband",combat:0,perception:0,endurance:0,affinity:3,luck:7,skill:[this.c_skills.stat,this.c_zone_ids.casino,"luck",10]},
+		"16":{name:"Curly Demon Horns",combat:0,perception:13,endurance:0,affinity:13,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.pandemonium,"luck",20]},
+		"17":{name:"Swimming Goggles",combat:0,perception:3,endurance:4,affinity:0,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.alohas,"endurance",4]},
+		"19":{name:"MEOW-TRON Mask",combat:6,perception:0,endurance:0,affinity:5,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.micenos,"combat",6]},
+		"20":{name:"Cute Ribbon",combat:0,perception:8,endurance:0,affinity:0,luck:9,skill:[this.c_skills.stat,this.c_zone_ids.stardust,"perception",12]},
+		"21":{name:"Alohas Lei",combat:0,perception:0,endurance:0,affinity:3,luck:0,skill:[this.c_skills.buddy,this.c_buddy_ids.joy]},
+		"22":{name:"Bobo Mask",combat:4,perception:0,endurance:0,affinity:4,luck:0,skill:[this.c_skills.buddyplus,this.c_buddy_ids.kyuta]},
+		"23":{name:"Cat-Ear Silk Hat",combat:0,perception:4,endurance:4,affinity:0,luck:0,skill:[this.c_skills.buddyplus,this.c_buddy_ids.cat]},
+		"24":{name:"Very Ordinary Sunglasses",combat:0,perception:3,endurance:0,affinity:0,luck:0,skill:[this.c_skills.buddy,this.c_buddy_ids.ursula]},
+		"25":{name:"Dragon Fruit",combat:0,perception:0,endurance:0,affinity:0,luck:3,skill:[this.c_skills.buddy,this.c_buddy_ids.malinda]},
+		"26":{name:"Vampire Headband",combat:0,perception:0,endurance:0,affinity:8,luck:3,skill:[this.c_skills.stat,this.c_zone_ids.medvecia,"combat",8]},
+		"27":{name:"Sparkly Pendant",combat:4,perception:0,endurance:0,affinity:0,luck:4,skill:[this.c_skills.buddyplus,this.c_buddy_ids.phos]},
+		"28":{name:"Pop's glasses",combat:0,perception:19,endurance:0,affinity:17,luck:0,skill:[this.c_skills.success,this.c_zone_ids.estalucia]},
+		"29":{name:"Gentleman's Jabot",combat:10,perception:0,endurance:0,affinity:17,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.eckse,"perception",15]},
+		"30":{name:"Matagot Crown",combat:0,perception:0,endurance:12,affinity:0,luck:12,skill:[this.c_skills.maxdrop,this.c_zone_ids.eckse]},
+		"31":{name:"Incognito Newsboy Cap",combat:0,perception:7,endurance:3,affinity:0,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.verona,"perception",6]},
+		"32":{name:"Holy Knight Captain's Pride",combat:3,perception:0,endurance:0,affinity:9,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.lumiel,"combat",7]},
 	});
 	static c_arms = Object.freeze({
 		"0":{name:"",combat:0,perception:0,endurance:0,affinity:0,luck:0,skill:[this.c_skills.none]},
-		"102":{name:"Torch",combat:1,perception:0,endurance:0,affinity:0,luck:1,skill:[this.c_skills.maxdrop,"Eastern Phantagrande Skydom"]},
+		"102":{name:"Torch",combat:1,perception:0,endurance:0,affinity:0,luck:1,skill:[this.c_skills.maxdrop,this.c_zone_ids.east_phanta]},
 		"103":{name:"Traveller's Sword",combat:19,perception:0,endurance:11,affinity:0,luck:0,skill:[this.c_skills.successplus]},
-		"105":{name:"Albacore Blade",combat:1,perception:0,endurance:1,affinity:0,luck:0,skill:[this.c_skills.maxdrop,"Western Phantagrande Skydom"]},
-		"106":{name:"Luminiera Shield",combat:0,perception:0,endurance:2,affinity:0,luck:0,skill:[this.c_skills.stat,"Western Phantagrande Skydom","combat",2]},
-		"107":{name:"Agastia Simulacrum",combat:3,perception:0,endurance:0,affinity:1,luck:0,skill:[this.c_skills.stat,"Eastern Phantagrande Skydom","perception",3]},
+		"105":{name:"Albacore Blade",combat:1,perception:0,endurance:1,affinity:0,luck:0,skill:[this.c_skills.maxdrop,this.c_zone_ids.west_phanta]},
+		"106":{name:"Luminiera Shield",combat:0,perception:0,endurance:2,affinity:0,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.west_phanta,"combat",2]},
+		"107":{name:"Agastia Simulacrum",combat:3,perception:0,endurance:0,affinity:1,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.east_phanta,"perception",3]},
 		"108":{name:"Fun Adventure Map",combat:0,perception:6,endurance:3,affinity:0,luck:0,skill:[this.c_skills.stall]},
-		"110":{name:"Merkmal Fig Branch",combat:0,perception:4,endurance:0,affinity:4,luck:0,skill:[this.c_skills.maxdrop,"Nalhegrande Skydom"]},
-		"111":{name:"Meditative Sutra",combat:0,perception:7,endurance:0,affinity:0,luck:4,skill:[this.c_skills.stat,"Nalhegrande Skydom","perception",7]},
+		"110":{name:"Merkmal Fig Branch",combat:0,perception:4,endurance:0,affinity:4,luck:0,skill:[this.c_skills.maxdrop,this.c_zone_ids.nalhe]},
+		"111":{name:"Meditative Sutra",combat:0,perception:7,endurance:0,affinity:0,luck:4,skill:[this.c_skills.stat,this.c_zone_ids.nalhe,"perception",7]},
 		"112":{name:"Giant Bone",combat:8,perception:0,endurance:0,affinity:7,luck:0,skill:[this.c_skills.success]},
-		"113":{name:"Istavion Sword",combat:10,perception:9,endurance:0,affinity:0,luck:0,skill:[this.c_skills.stat,"Great Oarlyegrande Skydom","combat",12]},
-		"115":{name:"Empress's Whip",combat:2,perception:0,endurance:0,affinity:0,luck:8,skill:[this.c_skills.stat,"Jewel Resort Casino Liner","luck",10]},
-		"116":{name:"Demon King's Spear",combat:13,perception:0,endurance:13,affinity:0,luck:0,skill:[this.c_skills.stat,"Pandemonium","combat",25]},
-		"117":{name:"Alohas Uli Uli",combat:0,perception:0,endurance:0,affinity:5,luck:4,skill:[this.c_skills.stat,"Alohas Super Resort","endurance",4]},
-		"118":{name:"Feendrache Pennant",combat:11,perception:0,endurance:0,affinity:5,luck:0,skill:[this.c_skills.stat,"Feendrache","combat",10]},
-		"119":{name:"Cat's Tail",combat:0,perception:6,endurance:0,affinity:0,luck:4,skill:[this.c_skills.stat,"Micenos Island","perception",6]},
-		"120":{name:"Stick Horse",combat:0,perception:0,endurance:0,affinity:7,luck:9,skill:[this.c_skills.stat,"Stardust Town","affinity",10]},
-		"121":{name:"Joy's Rolling Pin",combat:4,perception:0,endurance:4,affinity:0,luck:0,skill:[this.c_skills.buddyplus,"Joy"]},
-		"122":{name:"Fresh Cucumber",combat:0,perception:0,endurance:0,affinity:0,luck:3,skill:[this.c_skills.buddy,"Kyuta"]},
-		"123":{name:"Cat Teaser",combat:0,perception:0,endurance:0,affinity:3,luck:0,skill:[this.c_skills.buddy,"Young Cat"]},
-		"124":{name:"Beach Ball",combat:4,perception:0,endurance:0,affinity:0,luck:4,skill:[this.c_skills.buddyplus,"Ursula"]},
-		"125":{name:"Vania's Bloodkin",combat:6,perception:4,endurance:0,affinity:0,luck:0,skill:[this.c_skills.stat,"Medvecia Island","perception",8]},
-		"126":{name:"Overflowing Goody Basket",combat:0,perception:4,endurance:0,affinity:0,luck:4,skill:[this.c_skills.buddyplus,"Malinda"]},
-		"127":{name:"Codex of Mysteria",combat:5,perception:7,endurance:0,affinity:0,luck:0,skill:[this.c_skills.stat,"Mysteria Academy of Magic","affinity",8]},
-		"128":{name:"Phos's Candy Pouch",combat:0,perception:0,endurance:0,affinity:2,luck:1,skill:[this.c_skills.buddy,"Phos"]},
-		"129":{name:"Speaker's Staff",combat:20,perception:16,endurance:0,affinity:0,luck:0,skill:[this.c_skills.maxdrop,"Estalucia"]},
-		"130":{name:"Whirly Pinwheel",combat:0,perception:12,endurance:0,affinity:16,luck:0,skill:[this.c_skills.stat,"Ecksegrande Skydom","luck",10]},
-		"131":{name:"Apple-Crested Oar",combat:0,perception:0,endurance:14,affinity:10,luck:0,skill:[this.c_skills.maxdrop,"Ecksegrande Skydom"]},
-		"132":{name:"Lord Montague's Sword",combat:3,perception:0,endurance:8,affinity:0,luck:0,skill:[this.c_skills.stat,"Verona","combat",7]},
-		"133":{name:"Beginner Butler's Set",combat:2,perception:9,endurance:0,affinity:0,luck:0,skill:[this.c_skills.maxdrop,"Holy Kingdom of Lumiel"]},
+		"113":{name:"Istavion Sword",combat:10,perception:9,endurance:0,affinity:0,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.oarlye,"combat",12]},
+		"115":{name:"Empress's Whip",combat:2,perception:0,endurance:0,affinity:0,luck:8,skill:[this.c_skills.stat,this.c_zone_ids.casino,"luck",10]},
+		"116":{name:"Demon King's Spear",combat:13,perception:0,endurance:13,affinity:0,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.pandemonium,"combat",25]},
+		"117":{name:"Alohas Uli Uli",combat:0,perception:0,endurance:0,affinity:5,luck:4,skill:[this.c_skills.stat,this.c_zone_ids.alohas,"endurance",4]},
+		"118":{name:"Feendrache Pennant",combat:11,perception:0,endurance:0,affinity:5,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.feendrache,"combat",10]},
+		"119":{name:"Cat's Tail",combat:0,perception:6,endurance:0,affinity:0,luck:4,skill:[this.c_skills.stat,this.c_zone_ids.micenos,"perception",6]},
+		"120":{name:"Stick Horse",combat:0,perception:0,endurance:0,affinity:7,luck:9,skill:[this.c_skills.stat,this.c_zone_ids.stardust,"affinity",10]},
+		"121":{name:"Joy's Rolling Pin",combat:4,perception:0,endurance:4,affinity:0,luck:0,skill:[this.c_skills.buddyplus,this.c_buddy_ids.joy]},
+		"122":{name:"Fresh Cucumber",combat:0,perception:0,endurance:0,affinity:0,luck:3,skill:[this.c_skills.buddy,this.c_buddy_ids.kyuta]},
+		"123":{name:"Cat Teaser",combat:0,perception:0,endurance:0,affinity:3,luck:0,skill:[this.c_skills.buddy,this.c_buddy_ids.cat]},
+		"124":{name:"Beach Ball",combat:4,perception:0,endurance:0,affinity:0,luck:4,skill:[this.c_skills.buddyplus,this.c_buddy_ids.ursula]},
+		"125":{name:"Vania's Bloodkin",combat:6,perception:4,endurance:0,affinity:0,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.medvecia,"perception",8]},
+		"126":{name:"Overflowing Goody Basket",combat:0,perception:4,endurance:0,affinity:0,luck:4,skill:[this.c_skills.buddyplus,this.c_buddy_ids.malinda]},
+		"127":{name:"Codex of Mysteria",combat:5,perception:7,endurance:0,affinity:0,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.mysteria,"affinity",8]},
+		"128":{name:"Phos's Candy Pouch",combat:0,perception:0,endurance:0,affinity:2,luck:1,skill:[this.c_skills.buddy,this.c_buddy_ids.phos]},
+		"129":{name:"Speaker's Staff",combat:20,perception:16,endurance:0,affinity:0,luck:0,skill:[this.c_skills.maxdrop,this.c_zone_ids.estalucia]},
+		"130":{name:"Whirly Pinwheel",combat:0,perception:12,endurance:0,affinity:16,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.eckse,"luck",10]},
+		"131":{name:"Apple-Crested Oar",combat:0,perception:0,endurance:14,affinity:10,luck:0,skill:[this.c_skills.maxdrop,this.c_zone_ids.eckse]},
+		"132":{name:"Lord Montague's Sword",combat:3,perception:0,endurance:8,affinity:0,luck:0,skill:[this.c_skills.stat,this.c_zone_ids.verona,"combat",7]},
+		"133":{name:"Beginner Butler's Set",combat:2,perception:9,endurance:0,affinity:0,luck:0,skill:[this.c_skills.maxdrop,this.c_zone_ids.lumiel]},
 	});
 	
 	constructor()
@@ -638,8 +664,7 @@ class AdvyrntureOptimizer extends ToolBase
 				equipments[key] = {
 					hid:equip.helm,
 					aid:equip.arm,
-					bud:buddypair.ids,
-					budnames:buddypair.names,
+					buddies:buddypair.ids,
 					budskill:buddypair.skill,
 					equipskills:equip.skills,
 					stats:stats,
@@ -668,14 +693,13 @@ class AdvyrntureOptimizer extends ToolBase
 				- any: Flag used for when no equipment is used or buddy
 				*/
 				const boosts = {maxdrop:0,success:0,req:0,stall:0,exp:0,any:0};
-				const buddy_names = equipment.budnames;
 				for(const skill of equipment.equipskills)
 				{
 					switch(skill[0])
 					{
 						case AdvyrntureOptimizer.c_skills.stat:
 						{
-							if(zone.name == skill[1])
+							if(zone.id == skill[1])
 							{
 								stats[skill[2]] += skill[3];
 							}
@@ -683,7 +707,7 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 						case AdvyrntureOptimizer.c_skills.maxdrop:
 						{
-							if(zone.name == skill[1])
+							if(zone.id == skill[1])
 							{
 								boosts.maxdrop += 1;
 							}
@@ -691,7 +715,7 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 						case AdvyrntureOptimizer.c_skills.success:
 						{
-							if(skill.length == 1 || zone.name == skill[1])
+							if(skill.length == 1 || zone.id == skill[1])
 							{
 								boosts.req += 1;
 							}
@@ -699,7 +723,7 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 						case AdvyrntureOptimizer.c_skills.successplus:
 						{
-							if(skill.length == 1 || zone.name == skill[1])
+							if(skill.length == 1 || zone.id == skill[1])
 							{
 								boosts.req += 1.5;
 							}
@@ -707,7 +731,7 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 						case AdvyrntureOptimizer.c_skills.buddy:
 						{
-							if(buddy_names.includes(skill[1]))
+							if(equipment.buddies.includes(skill[1]))
 							{
 								boosts.exp += 1;
 							}
@@ -715,7 +739,7 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 						case AdvyrntureOptimizer.c_skills.buddyplus:
 						{
-							if(buddy_names.includes(skill[1]))
+							if(equipment.buddies.includes(skill[1]))
 							{
 								boosts.exp += 1;
 								boosts.success += 1;
@@ -771,8 +795,8 @@ class AdvyrntureOptimizer extends ToolBase
 				boosts.any -= (
 					+ (equipment.hid == "0")
 					+ (equipment.aid == "0")
-					+ (equipment.bud[0] == null)
-					+ (equipment.bud[1] == null)
+					+ (equipment.buddies[0] == null)
+					+ (equipment.buddies[1] == null)
 				);
 				this.try_insert_result(
 					results[zone.id],
@@ -813,11 +837,11 @@ class AdvyrntureOptimizer extends ToolBase
 					{
 						const img = add_to(div, "img");
 						img.loading = "lazy";
-						img.src = this.get_buddy_url(ref.equipment.bud[i]);
+						img.src = this.get_buddy_url(ref.equipment.buddies[i]);
 						img.style.width = "120px";
 						img.title = (
-							ref.equipment.bud[i] != null
-							? AdvyrntureOptimizer.c_buddies[ref.equipment.bud[i]].name
+							ref.equipment.buddies[i] != null
+							? AdvyrntureOptimizer.c_buddies[ref.equipment.buddies[i]].name
 							: ""
 						);
 						add_to(div, "br");
@@ -857,20 +881,20 @@ class AdvyrntureOptimizer extends ToolBase
 							}
 							case 3:
 							{
-								new_url = this.get_buddy_url(ref.equipment.bud[0]);
+								new_url = this.get_buddy_url(ref.equipment.buddies[0]);
 								new_title = (
-									ref.equipment.bud[0] != null
-									? AdvyrntureOptimizer.c_buddies[ref.equipment.bud[0]].name
+									ref.equipment.buddies[0] != null
+									? AdvyrntureOptimizer.c_buddies[ref.equipment.buddies[0]].name
 									: ""
 								);
 								break;
 							}
 							case 5:
 							{
-								new_url = this.get_buddy_url(ref.equipment.bud[1]);
+								new_url = this.get_buddy_url(ref.equipment.buddies[1]);
 								new_title = (
-									ref.equipment.bud[1] != null
-									? AdvyrntureOptimizer.c_buddies[ref.equipment.bud[1]].name
+									ref.equipment.buddies[1] != null
+									? AdvyrntureOptimizer.c_buddies[ref.equipment.buddies[1]].name
 									: ""
 								);
 								break;
@@ -1030,6 +1054,7 @@ class AdvyrntureOptimizer extends ToolBase
 				{
 					this.elements["zone-" + zone.id].img.classList.toggle("effect-dim", zone.unlock > this.data.lvl);
 				}
+				// conversion from v1 to v2
 				if(version == 1)
 				{
 					for(const [bid, bstat] of Object.entries(this.data.buddy))
@@ -1051,6 +1076,7 @@ class AdvyrntureOptimizer extends ToolBase
 						}
 					}
 					this.data.buddy["5"] = 0; // Malinda
+					this.data.buddy["6"] = 0; // Phos
 				}
 				for(const [buddy, bprogress] of Object.entries(this.data.buddy))
 				{
