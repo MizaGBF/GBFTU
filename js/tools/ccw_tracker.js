@@ -89,6 +89,7 @@ class CCWTracker extends ToolBase
 				img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/weapon/s/" + entry.id + "_note.jpg";
 				img.style.width = this.cell_size;
 				img.style.height = this.cell_size;
+				img.referrerPolicy = "no-referrer";
 				img.loading = "lazy";
 				
 				if(entry.type == "t5")
@@ -548,6 +549,7 @@ class CCWTracker extends ToolBase
 		container.style.marginRight = "5px";
 		let img = add_to(container, "img", {cls:["tool-icon"]});
 		img.src = url;
+		img.referrerPolicy = "no-referrer";
 		img.loading = "lazy";
 		add_to(container, "span", {innertext:" x" + amount});
 	}

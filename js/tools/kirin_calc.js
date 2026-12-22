@@ -33,6 +33,7 @@ class KirinCalculator extends ToolBase
 				let block = add_to(this.tree[0], "div", {cls:["tool-block"]});
 				let img = add_to(block, "img", {cls:["tab-button-icon"]});
 				img.src = KirinCalculator.c_assets[i + j * 4];
+				img.referrerPolicy = "no-referrer";
 				img.loading = "lazy";
 				let input = add_to(block, "input", {cls:["styled-input"], id:"kirin-calc-" + i});
 				input.style.width = "200px";

@@ -285,6 +285,9 @@ class YoutubeSearch extends ToolBase
 						}
 					});
 					this.raid.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/quest/assist/assets/thumb/empty.png";
+					this.raid.loading = "lazy";
+					this.raid.referrerPolicy = "no-referrer";
+					
 					d.appendChild(document.createTextNode(" "));
 					this.job = add_to(d, "img", {
 						cls:[
@@ -296,6 +299,8 @@ class YoutubeSearch extends ToolBase
 						}
 					});
 					this.job.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/quest/assist/assets/thumb/empty.png";
+					this.job.loading = "lazy";
+					this.job.referrerPolicy = "no-referrer";
 					
 					d = this.add_context_container(content);
 					add_to(d, "div").innerText = "Element";
@@ -443,6 +448,7 @@ class YoutubeSearch extends ToolBase
 					"tool-img-background", "tool-big-img-btn", "tool-img-btn"
 				]
 			});
+			img.loading = "lazy";
 			if(data.asset && data.asset.startsWith("sp"))
 			{
 				img.style.backgroundImage = (
@@ -451,6 +457,7 @@ class YoutubeSearch extends ToolBase
 					+ "')"
 				);
 				img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/" + data.asset;
+				img.referrerPolicy = "no-referrer";
 			}
 			else
 			{
@@ -472,6 +479,7 @@ class YoutubeSearch extends ToolBase
 			if(data.asset && data.asset.startsWith("sp"))
 			{
 				img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/" + data.asset;
+				img.referrerPolicy = "no-referrer";
 			}
 			else
 			{
@@ -491,6 +499,8 @@ class YoutubeSearch extends ToolBase
 				this.selecteds[target].classList.toggle("tool-img-btn-active", false);
 				this.selecteds[target] = null;
 				main_target.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/quest/assist/assets/thumb/empty.png";
+				main_target.loading = "lazy";
+				main_target.referrerPolicy = "no-referrer";
 			}
 			else if(this.selecteds[target] != null)
 			{

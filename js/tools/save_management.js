@@ -1,7 +1,7 @@
 class SaveManager extends ToolBase
 {
 	static c_key = Object.freeze("save-management");
-	static c_compatible_tools = Object.freeze(['spark-tracker', 'bullet-tracker', 'advyrnture', 'ccw-tracker', 'damage', 'triple-attack', 'raziel', 'kirin-calc']);
+	static c_compatible_tools = Object.freeze(['spark-tracker', 'bullet-tracker', 'advyrnture', 'ccw-tracker', 'damage', 'raziel', 'kirin-calc']);
 	
 	constructor()
 	{

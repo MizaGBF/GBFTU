@@ -392,6 +392,7 @@ class AdvyrntureOptimizer extends ToolBase
 		img.style.maxWidth = "140px";
 		img.style.height = "80px";
 		img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/vyrnsampo/assets/character/thumb/" + buddy + ".jpg";
+		img.referrerPolicy = "no-referrer";
 		img.loading = "lazy";
 		let txt = add_to(
 			block,
@@ -431,6 +432,7 @@ class AdvyrntureOptimizer extends ToolBase
 		img.style.maxWidth = "140px";
 		img.style.height = "80px";
 		img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/item/cosmetic/s/" + equip + ".jpg";
+		img.referrerPolicy = "no-referrer";
 		img.loading = "lazy";
 		this.elements[(is_arm ? "arm-" : "helm-") + equip] = {block:block, img:img};
 	}
@@ -443,6 +445,7 @@ class AdvyrntureOptimizer extends ToolBase
 		const img = add_to(summary, "img");
 		img.title = zone.name;
 		img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_mid/sp/vyrnsampo/assets/area/thumb/" + zone.id + ".png";
+		img.referrerPolicy = "no-referrer";
 		img.loading = "lazy";
 		img.classList.toggle("effect-dim", zone.unlock);
 		this.add_zone_stats(details, zone);
@@ -825,6 +828,7 @@ class AdvyrntureOptimizer extends ToolBase
 					for(const [eid, is_arm] of [[ref.equipment.hid, false], [ref.equipment.aid, true]])
 					{
 						const img = add_to(div, "img");
+						img.referrerPolicy = "no-referrer";
 						img.loading = "lazy";
 						img.src = this.get_equipment_url(eid, is_arm);
 						img.style.width = "60px";
@@ -838,6 +842,7 @@ class AdvyrntureOptimizer extends ToolBase
 					for(let i = 0; i < 2; ++i)
 					{
 						const img = add_to(div, "img");
+						img.referrerPolicy = "no-referrer";
 						img.loading = "lazy";
 						img.src = this.get_buddy_url(ref.equipment.buddies[i]);
 						img.style.width = "120px";

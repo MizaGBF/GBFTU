@@ -305,6 +305,7 @@ class BulletTracker extends ToolBase
 								}
 							);
 							img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/sp/assets/bullet/s/" + bullet + ".jpg";
+							img.referrerPolicy = "no-referrer";
 							img.loading = "lazy";
 							// functions
 							block.onclick = (event) => {
@@ -413,6 +414,7 @@ class BulletTracker extends ToolBase
 					icon.style.height = "100px";
 					icon.style.verticalAlign = "top";
 					icon.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img/sp/assets/bullet/s/" + bullet + ".jpg";
+					icon.referrerPolicy = "no-referrer";
 					icon.loading = "lazy";
 					const [owned, minus_owned, plus_owned] = this.add_control(span, data.owned);
 					const slash = add_to(
@@ -639,6 +641,7 @@ class BulletTracker extends ToolBase
 		container.style.marginRight = "5px";
 		let img = add_to(container, "img", {cls:["tool-icon"]});
 		img.src = "https://prd-game-a-granbluefantasy.akamaized.net/assets_en/img_low/" + path + id + ".jpg";
+		img.referrerPolicy = "no-referrer";
 		img.loading = "lazy";
 		add_to(container, "span", {innertext:" x" + amount});
 	}
