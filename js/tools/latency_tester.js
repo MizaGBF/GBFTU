@@ -2,7 +2,9 @@ class LatencyTester extends ToolBase
 {
 	static c_key = Object.freeze("latency-tester");
 	// ring icon url
-	static target_url = "https://game.granbluefantasy.jp/assets_en/img_low/sp/ui/icon/augment2/icon_augment2_l.png";
+	static c_target_url = "https://game.granbluefantasy.jp/assets_en/img_low/sp/ui/icon/augment2/icon_augment2_l.png";
+	static c_sample_count = 15;
+	static c_time_between_requests = 600; // in ms
 
 	constructor()
 	{
@@ -48,7 +50,7 @@ class LatencyTester extends ToolBase
 		explanations.innerHTML = '<details>\
 			<summary class="detail sub-detail">&nbsp;&nbsp;&nbsp;&nbsp;Explanations</summary>\
 			<h3>What is measured?</h3>\
-			<p>It measures the <a href="https://en.wikipedia.org/wiki/Time_to_first_byte">TTFB</a>, the time between the start of a request and the reception of the response headers.<br/>The requests are performed on the Perpetuity Ring icon, requested from the game server instead of the asset CDN. The icon itself isn\'t downloaded, we only care about receiving a response.<br/>This tool first performs a warmup request to establish the connection (which doesn\'t count in the final result) and then 10 more. Everything takes place over a few seconds, slowly, to be nice to the server.</p>\
+			<p>It measures the <a href="https://en.wikipedia.org/wiki/Time_to_first_byte">TTFB</a>, the time between the start of a request and the reception of the response headers.<br/>The requests are performed on the Perpetuity Ring icon, requested from the game server instead of the asset CDN. The icon itself isn\'t downloaded, we only care about receiving a response.<br/>This tool first performs a warmup request to establish the connection (which doesn\'t count in the final result) and then ' + LatencyTester.c_sample_count + ' more. Everything takes place over a few seconds, slowly, to be nice to the server.</p>\
 			<h3>Does it give me my real game ping?</h3>\
 			<p>Not exactly. TTFB and Ping are two slightly different metrics and there are various mechanisms we are not privy to that are likely affecting how long the server takes to reply.</p>\
 			<h3>It gives me a really low result, which seems inaccurate.</h3>\
@@ -68,30 +70,30 @@ class LatencyTester extends ToolBase
 			return;
 		}
 		this.running = true;
-
-		const runs = 10;
 		const method = "HEAD";
 
 		this.start_button.disabled = true;
-		this.start_button.innerHTML = '<svg style="display:block;margin:auto;" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><style>.spinner_0XTQ{transform-origin:center;animation:spinner_y6GP .75s linear infinite}@keyframes spinner_y6GP{100%{transform:rotate(360deg)}}</style><path class="spinner_0XTQ" d="M12,23a9.63,9.63,0,0,1-8-9.5,9.51,9.51,0,0,1,6.79-9.1A1.66,1.66,0,0,0,12,2.81h0a1.67,1.67,0,0,0-1.94-1.64A11,11,0,0,0,12,23Z" fill="#62c1e5"/></svg>';
+		this.start_button.innerHTML = '<svg style="display:inline-block;margin:auto;" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><style>.spinner_0XTQ{transform-origin:center;animation:spinner_y6GP .75s linear infinite}@keyframes spinner_y6GP{100%{transform:rotate(360deg)}}</style><path class="spinner_0XTQ" d="M12,23a9.63,9.63,0,0,1-8-9.5,9.51,9.51,0,0,1,6.79-9.1A1.66,1.66,0,0,0,12,2.81h0a1.67,1.67,0,0,0-1.94-1.64A11,11,0,0,0,12,23Z" fill="#62c1e5"/></svg><span id="latency-button-text" style="display:inline-block">Warming</span>';
 		this.output_area.innerHTML = "";
 
 		const samples = [];
 		let err_count = 0;
 		// Warm up DNS/TCP/TLS once before sampling
-		for(let i = 0; i < runs; i++)
+		await this.sleep(100); // Small wait in case user spammed
+		for(let i = 0; i < LatencyTester.c_sample_count; i++)
 		{
-			await this.sleep(500);
 			const warmup = await this.ping();
 			if(warmup.error != true) // Make sure it worked
 			{
 				break;
 			}
+			await this.sleep(LatencyTester.c_time_between_requests);
 		}
-
-		for(let i = 0; i < runs; i++)
+		const btn_text = document.getElementById("latency-button-text");
+		for(let i = 0; i < LatencyTester.c_sample_count; i++)
 		{
-			await this.sleep(500);
+			btn_text.textContent = `${i + 1} / ${LatencyTester.c_sample_count}`;
+			await this.sleep(LatencyTester.c_time_between_requests);
 			const sample = await this.ping();
 			if(sample.error == true)
 			{
@@ -106,7 +108,7 @@ class LatencyTester extends ToolBase
 		this.start_button.disabled = false;
 		this.running = false;
 
-		this.render_results(samples, runs, err_count);
+		this.render_results(samples, err_count);
 	}
 
 	async ping()
@@ -115,7 +117,7 @@ class LatencyTester extends ToolBase
 		{
 			const start = performance.now();
 			const res = await fetch(
-				LatencyTester.target_url,
+				LatencyTester.c_target_url,
 				{
 					method:"HEAD",
 					mode:"no-cors",
@@ -126,7 +128,7 @@ class LatencyTester extends ToolBase
 			const ttfb = performance.now() - start;
 			return {result: ttfb};
 		} catch(err) {
-			console.error("Exception in LatencyTester.request():", err.stack);
+			console.error("Exception in LatencyTester.ping():", err.stack);
 			return {error: true};
 		}
 	}
@@ -141,7 +143,7 @@ class LatencyTester extends ToolBase
 		return sorted[idx];
 	}
 
-	render_results(samples, runs, err_count)
+	render_results(samples, err_count)
 	{
 		if(samples.length == 0)
 		{
@@ -170,6 +172,144 @@ class LatencyTester extends ToolBase
 			label.textContent = `${k}:`;
 			span.textContent = v;
 		}
+
+		this.add_chart(samples, p50, min, max);
+	}
+
+	add_chart(samples, p50, min, max)
+	{
+		const svg_ns = "http://www.w3.org/2000/svg";
+		const create_svg = (tag, attrs = {}) => {
+			const el = document.createElementNS(svg_ns, tag);
+			for(const [k, v] of Object.entries(attrs))
+			{
+				el.setAttribute(k, String(v));
+			}
+			return el;
+		};
+		// plot details
+		const width = 460;
+		const height = 180;
+		const pad = { top: 14, right: 14, bottom: 28, left: 46 };
+		const plot_w = width - pad.left - pad.right;
+		const plot_h = height - pad.top - pad.bottom;
+
+		const span = Math.max(1, max - min);
+		// y_max is padded with span so that points don't clip
+		const y_min = 0;
+		// Forcing y_max to the above multiple of 100
+		const y_max = Math.max(100, Math.ceil((max + span * 0.1) / 100) * 100);
+		/* Note to self, alternatively:
+			y_min = Math.max(0, min - span * 0.1);
+			y_max = max + span * 0.1;
+		*/
+		const y_span = Math.max(1, y_max - y_min);
+
+		const x_for = (i) => {
+			if(samples.length === 1)
+			{
+				return pad.left + plot_w / 2;
+			}
+			return pad.left + (i / (samples.length - 1)) * plot_w;
+		};
+		const y_for = (v) => pad.top + plot_h - ((v - y_min) / y_span) * plot_h;
+
+		const wrapper = add_to(this.output_area, "div", {
+			cls: ["latency-chart"]
+		});
+		wrapper.style.marginTop = "10px";
+
+		const svg = create_svg("svg", {
+			viewBox: `0 0 ${width} ${height}`,
+			width: "100%",
+			style: "display:block;max-width:100%;height:auto;background:rgba(20,20,20,1);border-radius:6px;"
+		});
+
+		// gridlines & Y-axis labels
+		const y_min_max_sum = (y_max + y_min);
+		const ticks = [y_max, y_min_max_sum * 0.75, y_min_max_sum * 0.5, y_min_max_sum * 0.25, y_min];
+		for(const t of ticks)
+		{
+			const y = y_for(t);
+			svg.appendChild(create_svg("line", {
+				x1: pad.left,
+				y1: y,
+				x2: width - pad.right,
+				y2: y,
+				stroke: "rgba(30,30,30,1)",
+				"stroke-width": 1
+			}));
+
+			const label = create_svg("text", {
+				x: pad.left - 6,
+				y: y + 3.5,
+				"text-anchor": "end",
+				"font-size": 8,
+				fill: "rgba(165,165,165,1)"
+			});
+			label.textContent = `${this.format_num(t, 0)} ms`;
+			svg.appendChild(label);
+		}
+
+		// Median (p50) line
+		const p50_y = y_for(p50);
+		svg.appendChild(create_svg("line", {
+			x1: pad.left,
+			y1: p50_y,
+			x2: width - pad.right,
+			y2: p50_y,
+			stroke: "rgba(255,255,255,0.45)",
+			"stroke-width": 1,
+			"stroke-dasharray": "4,3"
+		}));
+
+		// connecting points
+		if(samples.length > 1)
+		{
+			const points_str = (
+				samples
+				.map((v, i) => `${x_for(i)},${y_for(v)}`)
+				.join(" ")
+			);
+			svg.appendChild(create_svg("polyline", {
+				fill: "none",
+				stroke: "rgba(90,90,90,1)",
+				"stroke-width": 1.5,
+				points: points_str
+			}));
+		}
+
+		// sample points & X-axis labels
+		samples.forEach((v, i) => {
+			const x = x_for(i);
+			const y = y_for(v);
+			const color = this.get_color(v);
+
+			const dot = create_svg("circle", {
+				cx: x,
+				cy: y,
+				r: 4,
+				fill: color,
+				stroke: "#111",
+				"stroke-width": 1.2
+			});
+			const title = create_svg("title");
+			title.textContent = `${this.format_num(v, 2)} ms`;
+			dot.appendChild(title);
+			svg.appendChild(dot);
+
+			const x_label = create_svg("text", {
+				x,
+				y: height - 8,
+				"text-anchor": "middle",
+				"font-size": 10,
+				fill: "rgba(165,165,165,1)"
+			});
+			x_label.textContent = `${i + 1}`;
+			svg.appendChild(x_label);
+		});
+
+		wrapper.appendChild(svg);
 	}
 	
 	get_color(delay)
@@ -206,7 +346,10 @@ class LatencyTester extends ToolBase
 		const label = add_to(this.output_area, "label");
 		label.style.marginRight = "10px";
 		const span = add_to(this.output_area, "span", { br: true });
-		if (color) span.style.color = color;
+		if(color)
+		{
+			span.style.color = color;
+		}
 		return [label, span];
 	}
 
