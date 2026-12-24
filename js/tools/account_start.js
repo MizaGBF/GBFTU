@@ -105,9 +105,14 @@ class AccountStart extends ToolBase
 		{date:new Date("2026-08-01"), id:39961359},
 		{date:new Date("2026-09-01"), id:40020220},
 		{date:new Date("2026-10-01"), id:40061686},
-		{date:new Date("2026-11-01"), id:40136451},
+		{date:new Date("2026-11-01"), id:40103218},
+		{date:new Date("2026-12-01"), id:40136451},
+		// approximation for the 2 weeks downtime
+		{date:new Date("2026-12-07"), id:40150563},
+		{date:new Date("2026-12-21"), id:40150563},
+		// end of downtime
 	];
-	static c_last_update = "2026-11-01";
+	static c_last_update = "2026-12-01";
 	
 	constructor()
 	{
