@@ -50,7 +50,7 @@ class LatencyTester extends ToolBase
 			<h3>What is measured?</h3>\
 			<p>It measures the <a href="https://en.wikipedia.org/wiki/Time_to_first_byte">TTFB</a>, the time between the start of a request and the reception of the response headers.<br/>The requests are performed on the Perpetuity Ring icon, requested from the game server instead of the asset CDN. The icon itself isn\'t downloaded, we only care about receiving a response.<br/>This tool first performs a warmup request to establish the connection (which doesn\'t count in the final result) and then 10 more. Everything takes place over a few seconds, slowly, to be nice to the server.</p>\
 			<h3>Does it give me my real game ping?</h3>\
-			<p>Not exactly. TTFB and Ping are two slightly different metrics and there are various mechanisms we are not privy for that are likely affecting how long the server takes to reply.</p>\
+			<p>Not exactly. TTFB and Ping are two slightly different metrics and there are various mechanisms we are not privy to that are likely affecting how long the server takes to reply.</p>\
 			<h3>It gives me a really low result, which seems inaccurate.</h3>\
 			<p>If it happens, Cygames might have started to cache elements on the game CDN, making this tool inaccurate. Hit me up and I\'ll investigate to (try to) update it.</p>\
 		</details>';
