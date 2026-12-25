@@ -98,6 +98,7 @@ class LatencyTester extends ToolBase
 			if(sample.error == true)
 			{
 				++err_count;
+				samples.push(null);
 			}
 			else
 			{
@@ -151,7 +152,11 @@ class LatencyTester extends ToolBase
 			return;
 		}
 		this.output_area.innerHTML = "";
-		const ttfbs = samples.map((s) => s).sort((a, b) => a - b);
+		const ttfbs = (
+			samples
+			.filter((s) => s !== null)
+			.sort((a, b) => a - b)
+		);
 		const p50 = this.percentile(ttfbs, 0.5);
 		const p90 = this.percentile(ttfbs, 0.9);
 		const min = ttfbs[0];
@@ -263,40 +268,72 @@ class LatencyTester extends ToolBase
 			"stroke-dasharray": "4,3"
 		}));
 
-		// connecting points
-		if(samples.length > 1)
+		// connecting points (skipping null samples)
+		const valid_points = (
+			samples
+			.map((v, i) => (v === null ? null : `${x_for(i)},${y_for(v)}`))
+			.filter((pt) => pt !== null)
+		);
+		if(valid_points.length > 1)
 		{
-			const points_str = (
-				samples
-				.map((v, i) => `${x_for(i)},${y_for(v)}`)
-				.join(" ")
-			);
 			svg.appendChild(create_svg("polyline", {
 				fill: "none",
 				stroke: "rgba(90,90,90,1)",
 				"stroke-width": 1.5,
-				points: points_str
+				points: valid_points.join(" ")
 			}));
 		}
 
 		// sample points & X-axis labels
+		const cross_radius = 4.5;
 		samples.forEach((v, i) => {
 			const x = x_for(i);
-			const y = y_for(v);
-			const color = this.get_color(v);
+			// error points
+			if(v === null)
+			{
+				const cross = create_svg("g");
+				cross.appendChild(create_svg("line", {
+					x1: x - cross_radius,
+					y1: y_for(0) - cross_radius,
+					x2: x + cross_radius,
+					y2: y_for(0) + cross_radius,
+					stroke: "#ff0000",
+					"stroke-width": 2,
+					"stroke-linecap": "round"
+				}));
+				cross.appendChild(create_svg("line", {
+					x1: x - cross_radius,
+					y1: y_for(0) + cross_radius,
+					x2: x + cross_radius,
+					y2: y_for(0) - cross_radius,
+					stroke: "#ff0000",
+					"stroke-width": 2,
+					"stroke-linecap": "round"
+				}));
+				const title = create_svg("title");
+				title.textContent = "Error";
+				cross.appendChild(title);
+				svg.appendChild(cross);
+			}
+			// valid points
+			else
+			{
+				const y = y_for(v);
+				const color = this.get_color(v);
 
-			const dot = create_svg("circle", {
-				cx: x,
-				cy: y,
-				r: 4,
-				fill: color,
-				stroke: "#111",
-				"stroke-width": 1.2
-			});
-			const title = create_svg("title");
-			title.textContent = `${this.format_num(v, 2)} ms`;
-			dot.appendChild(title);
-			svg.appendChild(dot);
+				const dot = create_svg("circle", {
+					cx: x,
+					cy: y,
+					r: 4,
+					fill: color,
+					stroke: "#111",
+					"stroke-width": 1.2
+				});
+				const title = create_svg("title");
+				title.textContent = `${this.format_num(v, 2)} ms`;
+				dot.appendChild(title);
+				svg.appendChild(dot);
+			}
 
 			const x_label = create_svg("text", {
 				x,
