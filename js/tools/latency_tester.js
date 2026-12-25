@@ -255,7 +255,8 @@ class LatencyTester extends ToolBase
 		const svg = create_svg("svg", {
 			viewBox: `0 0 ${width} ${height}`,
 			width: "100%",
-			style: "display:block;max-width:100%;height:auto;background:rgba(20,20,20,1);border-radius:6px;"
+			style: "display:block;max-width:100%;height:auto;background:rgba(20,20,20,1);border-radius:6px;font-family:sans-serif;"
+			// note to self: to change the font, it's on the line above
 		});
 
 		// gridlines & Y-axis labels
