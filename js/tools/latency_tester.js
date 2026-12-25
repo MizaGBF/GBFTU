@@ -4,7 +4,10 @@ class LatencyTester extends ToolBase
 	// ring icon url
 	static c_target_url = "https://game.granbluefantasy.jp/assets_en/img_low/sp/ui/icon/augment2/icon_augment2_l.png";
 	static c_sample_count = 15;
-	static c_time_between_requests = 600; // in ms
+	static c_time_between_requests = 800; // in ms
+	static c_svg_width = 480;
+	static c_svg_height = 270;
+	static c_render_scale = 3;
 
 	constructor()
 	{
@@ -15,6 +18,7 @@ class LatencyTester extends ToolBase
 		}));
 		this.start_button = null;
 		this.output_area = null;
+		this.chart_area = null;
 		this.running = false;
 		this.init();
 	}
@@ -42,6 +46,15 @@ class LatencyTester extends ToolBase
 			"div",
 			{
 				cls: ["latency-test-result"],
+				br: true
+			}
+		);
+
+		this.chart_area = add_to(
+			this.tree[0],
+			"div",
+			{
+				cls: ["latency-test-chart"],
 				br: true
 			}
 		);
@@ -90,6 +103,7 @@ class LatencyTester extends ToolBase
 			await this.sleep(LatencyTester.c_time_between_requests);
 		}
 		const btn_text = document.getElementById("latency-button-text");
+		let max = 1;
 		for(let i = 0; i < LatencyTester.c_sample_count; i++)
 		{
 			btn_text.textContent = `${i + 1} / ${LatencyTester.c_sample_count}`;
@@ -102,8 +116,13 @@ class LatencyTester extends ToolBase
 			}
 			else
 			{
+				if(sample.result > max)
+				{
+					max = sample.result;
+				}
 				samples.push(sample.result);
 			}
+			this.add_chart(samples, null, 0, max);
 		}
 		this.start_button.textContent = "Start Test";
 		this.start_button.disabled = false;
@@ -146,7 +165,7 @@ class LatencyTester extends ToolBase
 
 	render_results(samples, err_count)
 	{
-		if(samples.length == 0)
+		if(err_count == LatencyTester.c_sample_count)
 		{
 			this.output_area.innerHTML = "Failed to connect to game.granbluefantasy.jp<br/>Check that the game is available, or your internet connection.";
 			return;
@@ -177,8 +196,18 @@ class LatencyTester extends ToolBase
 			label.textContent = `${k}:`;
 			span.textContent = v;
 		}
-
 		this.add_chart(samples, p50, min, max);
+		add_to(
+			this.output_area,
+			"button",
+			{
+				cls: ["std-button"],
+				innertext: "Download",
+				onclick: () => {
+					this.download_chart();
+				}
+			}
+		);
 	}
 
 	add_chart(samples, p50, min, max)
@@ -193,9 +222,9 @@ class LatencyTester extends ToolBase
 			return el;
 		};
 		// plot details
-		const width = 460;
-		const height = 180;
-		const pad = { top: 14, right: 14, bottom: 28, left: 46 };
+		const width = LatencyTester.c_svg_width;
+		const height = LatencyTester.c_svg_height;
+		const pad = { top: 28, right: 14, bottom: 28, left: 46 };
 		const plot_w = width - pad.left - pad.right;
 		const plot_h = height - pad.top - pad.bottom;
 
@@ -219,7 +248,8 @@ class LatencyTester extends ToolBase
 		};
 		const y_for = (v) => pad.top + plot_h - ((v - y_min) / y_span) * plot_h;
 
-		const wrapper = add_to(this.output_area, "div", {
+		this.chart_area.innerHTML = "";
+		const wrapper = add_to(this.chart_area, "div", {
 			cls: ["latency-chart"]
 		});
 		wrapper.style.marginTop = "10px";
@@ -257,16 +287,19 @@ class LatencyTester extends ToolBase
 		}
 
 		// Median (p50) line
-		const p50_y = y_for(p50);
-		svg.appendChild(create_svg("line", {
-			x1: pad.left,
-			y1: p50_y,
-			x2: width - pad.right,
-			y2: p50_y,
-			stroke: "rgba(255,255,255,0.45)",
-			"stroke-width": 1,
-			"stroke-dasharray": "4,3"
-		}));
+		if(p50 != null)
+		{
+			const p50_y = y_for(p50);
+			svg.appendChild(create_svg("line", {
+				x1: pad.left,
+				y1: p50_y,
+				x2: width - pad.right,
+				y2: p50_y,
+				stroke: "rgba(255,255,255,0.45)",
+				"stroke-width": 1,
+				"stroke-dasharray": "4,3"
+			}));
+		}
 
 		// connecting points (skipping null samples)
 		const valid_points = (
@@ -346,7 +379,71 @@ class LatencyTester extends ToolBase
 			svg.appendChild(x_label);
 		});
 
+		const chart_title = create_svg("text", {
+			x: 6,
+			y: 16,
+			"text-anchor": "left",
+			"font-size": 12,
+			fill: "rgba(190,190,190,1)"
+		});
+		chart_title.textContent = `GBF Latency Test - ${new Date().toUTCString()}`;
+		svg.appendChild(chart_title);
+
 		wrapper.appendChild(svg);
+	}
+	
+	download_chart()
+	{
+		const svg = this.chart_area.querySelector("svg");
+		if(!svg)
+		{
+			return;
+		}
+		push_popup("Creating the image...");
+		const scale = 3;
+		const viewBox = svg.viewBox.baseVal;
+		const rect = svg.getBoundingClientRect();
+		const width = LatencyTester.c_svg_width * LatencyTester.c_render_scale;
+		const height = LatencyTester.c_svg_height * LatencyTester.c_render_scale;
+
+		const serializer = new XMLSerializer();
+		const svg_string = serializer.serializeToString(svg);
+		const svg_blob = new Blob([svg_string], { type: "image/svg+xml;charset=utf-8" });
+		const url = URL.createObjectURL(svg_blob);
+
+		const img = new Image();
+		img.onload = () => {
+			const canvas = document.createElement("canvas");
+			canvas.width = width;
+			canvas.height = height;
+
+			const ctx = canvas.getContext("2d");
+			ctx.drawImage(img, 0, 0, width, height);
+			URL.revokeObjectURL(url);
+
+			canvas.toBlob((png_blob) => {
+				if(!png_blob)
+				{
+					return;
+				}
+				const png_url = URL.createObjectURL(png_blob);
+				const link = document.createElement("a");
+				link.href = png_url;
+				link.download = "gbf_latency_" + Date.now() + ".png";
+				document.body.appendChild(link);
+				link.click();
+				link.remove();
+				// revoke after a while for Safari/Firefox
+				setTimeout(() => URL.revokeObjectURL(png_url), 1000);
+				push_popup("Saved as " + link.download);
+			}, "image/png");
+		};
+		img.onerror = (err) => {
+			URL.revokeObjectURL(url);
+			console.error("Failed to render SVG chart for export:", err);
+			push_popup("An error occured");
+		};
+		img.src = url;
 	}
 	
 	get_color(delay)
