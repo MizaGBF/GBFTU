@@ -45,8 +45,7 @@ class LatencyTester extends ToolBase
 			this.tree[0],
 			"div",
 			{
-				cls: ["latency-test-result"],
-				br: true
+				cls: ["latency-test-result"]
 			}
 		);
 
@@ -252,7 +251,6 @@ class LatencyTester extends ToolBase
 		const wrapper = add_to(this.chart_area, "div", {
 			cls: ["latency-chart"]
 		});
-		wrapper.style.marginTop = "10px";
 
 		const svg = create_svg("svg", {
 			viewBox: `0 0 ${width} ${height}`,
