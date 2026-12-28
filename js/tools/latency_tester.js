@@ -57,7 +57,30 @@ class LatencyTester extends ToolBase
 				br: true
 			}
 		);
+		
+		// chart placeholder
+		const wrapper = add_to(this.chart_area, "div", {
+			cls: ["latency-chart"]
+		});
 
+		const svg = this.create_svg("svg", {
+			viewBox: `0 0 ${LatencyTester.c_svg_width} ${LatencyTester.c_svg_height}`,
+			width: "100%",
+			style: "display:block;max-width:100%;height:auto;background:rgba(20,20,20,1);border-radius:6px;"
+		});
+		
+		const label = this.create_svg("text", {
+			x: 20,
+			y: 40,
+			"text-anchor": "left",
+			"font-size": 20,
+			fill: "rgba(165,165,165,1)"
+		});
+		label.textContent = "No data";
+		svg.appendChild(label);
+		wrapper.appendChild(svg);
+
+		// add explanation text
 		const explanations = add_to(this.tree[0], "div");
 		explanations.innerHTML = '<details>\
 			<summary class="detail sub-detail">&nbsp;&nbsp;&nbsp;&nbsp;Explanations</summary>\
@@ -121,12 +144,17 @@ class LatencyTester extends ToolBase
 				}
 				samples.push(sample.result);
 			}
-			this.add_chart(samples, null, 0, max);
+			/* don't put the chart on the last result
+			(as render_results() will do it anyway)
+			unless max == 1 (i.e. we probably got only errors) */
+			if(i < LatencyTester.c_sample_count || max == 1)
+			{
+				this.add_chart(samples, null, 0, max);
+			}
 		}
 		this.start_button.textContent = "Start Test";
 		this.start_button.disabled = false;
 		this.running = false;
-
 		this.render_results(samples, err_count);
 	}
 
@@ -208,18 +236,19 @@ class LatencyTester extends ToolBase
 			}
 		);
 	}
+	
+	create_svg(tag, attrs = {})
+	{
+		const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+		for(const [k, v] of Object.entries(attrs))
+		{
+			el.setAttribute(k, String(v));
+		}
+		return el;
+	}
 
 	add_chart(samples, p50, min, max)
 	{
-		const svg_ns = "http://www.w3.org/2000/svg";
-		const create_svg = (tag, attrs = {}) => {
-			const el = document.createElementNS(svg_ns, tag);
-			for(const [k, v] of Object.entries(attrs))
-			{
-				el.setAttribute(k, String(v));
-			}
-			return el;
-		};
 		// plot details
 		const width = LatencyTester.c_svg_width;
 		const height = LatencyTester.c_svg_height;
@@ -252,7 +281,7 @@ class LatencyTester extends ToolBase
 			cls: ["latency-chart"]
 		});
 
-		const svg = create_svg("svg", {
+		const svg = this.create_svg("svg", {
 			viewBox: `0 0 ${width} ${height}`,
 			width: "100%",
 			style: "display:block;max-width:100%;height:auto;background:rgba(20,20,20,1);border-radius:6px;font-family:sans-serif;"
@@ -265,7 +294,7 @@ class LatencyTester extends ToolBase
 		for(const t of ticks)
 		{
 			const y = y_for(t);
-			svg.appendChild(create_svg("line", {
+			svg.appendChild(this.create_svg("line", {
 				x1: pad.left,
 				y1: y,
 				x2: width - pad.right,
@@ -274,7 +303,7 @@ class LatencyTester extends ToolBase
 				"stroke-width": 1
 			}));
 
-			const label = create_svg("text", {
+			const label = this.create_svg("text", {
 				x: pad.left - 6,
 				y: y + 3.5,
 				"text-anchor": "end",
@@ -289,7 +318,7 @@ class LatencyTester extends ToolBase
 		if(p50 != null)
 		{
 			const p50_y = y_for(p50);
-			svg.appendChild(create_svg("line", {
+			svg.appendChild(this.create_svg("line", {
 				x1: pad.left,
 				y1: p50_y,
 				x2: width - pad.right,
@@ -308,7 +337,7 @@ class LatencyTester extends ToolBase
 		);
 		if(valid_points.length > 1)
 		{
-			svg.appendChild(create_svg("polyline", {
+			svg.appendChild(this.create_svg("polyline", {
 				fill: "none",
 				stroke: "rgba(90,90,90,1)",
 				"stroke-width": 1.5,
@@ -323,8 +352,8 @@ class LatencyTester extends ToolBase
 			// error points
 			if(v === null)
 			{
-				const cross = create_svg("g");
-				cross.appendChild(create_svg("line", {
+				const cross = this.create_svg("g");
+				cross.appendChild(this.create_svg("line", {
 					x1: x - cross_radius,
 					y1: y_for(0) - cross_radius,
 					x2: x + cross_radius,
@@ -333,7 +362,7 @@ class LatencyTester extends ToolBase
 					"stroke-width": 2,
 					"stroke-linecap": "round"
 				}));
-				cross.appendChild(create_svg("line", {
+				cross.appendChild(this.create_svg("line", {
 					x1: x - cross_radius,
 					y1: y_for(0) + cross_radius,
 					x2: x + cross_radius,
@@ -342,7 +371,7 @@ class LatencyTester extends ToolBase
 					"stroke-width": 2,
 					"stroke-linecap": "round"
 				}));
-				const title = create_svg("title");
+				const title = this.create_svg("title");
 				title.textContent = "Error";
 				cross.appendChild(title);
 				svg.appendChild(cross);
@@ -353,7 +382,7 @@ class LatencyTester extends ToolBase
 				const y = y_for(v);
 				const color = this.get_color(v);
 
-				const dot = create_svg("circle", {
+				const dot = this.create_svg("circle", {
 					cx: x,
 					cy: y,
 					r: 4,
@@ -361,13 +390,13 @@ class LatencyTester extends ToolBase
 					stroke: "#111",
 					"stroke-width": 1.2
 				});
-				const title = create_svg("title");
+				const title = this.create_svg("title");
 				title.textContent = `${this.format_num(v, 2)} ms`;
 				dot.appendChild(title);
 				svg.appendChild(dot);
 			}
 
-			const x_label = create_svg("text", {
+			const x_label = this.create_svg("text", {
 				x,
 				y: height - 8,
 				"text-anchor": "middle",
@@ -378,7 +407,7 @@ class LatencyTester extends ToolBase
 			svg.appendChild(x_label);
 		});
 
-		const chart_title = create_svg("text", {
+		const chart_title = this.create_svg("text", {
 			x: 6,
 			y: 16,
 			"text-anchor": "left",
