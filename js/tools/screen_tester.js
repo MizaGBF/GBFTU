@@ -15,6 +15,7 @@ class ScreenTester extends ToolBase
 		// createjs
 		this.canvas = null;
 		this.m_stage = null;
+		this.anim_shape = null;
 		this.frame_data = null;
 		
 		load_script(
@@ -35,13 +36,19 @@ class ScreenTester extends ToolBase
 				innertext:"Start Test",
 				onclick:(() => {
 					this.start();
-				}),
-				br:true
+				})
 			}
-		)
+		);
 		this.start_button.style.margin = "auto";
 		this.start_button.style.display = "block";
 		this.start_button.style.width = "150px";
+		
+		this.canvas = add_to(this.tree[0], "canvas");
+		this.canvas.width = 64;
+		this.canvas.height = 64;
+		this.canvas.style.display = "block";
+		this.canvas.style.margin = "5px auto 5px";
+		this.canvas.style.border = "2px solid white";
 
 		this.output_area = add_to(
 			this.tree[0],
@@ -82,17 +89,49 @@ class ScreenTester extends ToolBase
 		
 		
 		// createjs stuff
-		this.canvas = add_to(this.tree[0], "canvas");
-		this.canvas.style.height = "1px"; 
 		this.m_stage = new createjs.Stage(this.canvas);
+		this.m_stage.tickEnabled = false;
+		
+		// make a simple animation of a red circle
+		// going from left to right
+		this.anim_shape = this.create_animation_shape(this.canvas.width, this.canvas.height);
+		this.m_stage.addChild(this.anim_shape);
+		this.m_stage.update();
+		
 		createjs.Ticker.setInterval(33);
-		createjs.Ticker.addEventListener("tick", () => {});
+		createjs.Ticker.paused = true;
+		createjs.Ticker.addEventListener("tick", (event) => {
+			if(createjs.Ticker.paused)
+			{
+				return;
+			}
+			this.anim_shape.x = (this.anim_shape.x + 8);
+			if(this.anim_shape.x > 96)
+			{
+				this.anim_shape.x -= 128;
+			}
+			this.m_stage.update();
+		});
+	}
+	
+	create_animation_shape(width, height)
+	{
+		const radius = Math.min(width, height) * 0.4;
+		const shape = new createjs.Shape();
+		shape.graphics
+		.beginFill("Red")
+		.drawCircle(0, 0, radius);
+		shape.x = width / 2;
+		shape.y = height / 2;
+		return shape;
 	}
 	
 	start()
 	{
 		this.start_button.disabled = true;
-		this.start_button.innerHTML = '<svg style="display:block;margin:auto;" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><style>.spinner_0XTQ{transform-origin:center;animation:spinner_y6GP .75s linear infinite}@keyframes spinner_y6GP{100%{transform:rotate(360deg)}}</style><path class="spinner_0XTQ" d="M12,23a9.63,9.63,0,0,1-8-9.5,9.51,9.51,0,0,1,6.79-9.1A1.66,1.66,0,0,0,12,2.81h0a1.67,1.67,0,0,0-1.94-1.64A11,11,0,0,0,12,23Z" fill="#62c1e5"/></svg>'
+		this.start_button.innerHTML = '<svg style="display:block;margin:auto;" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><style>.spinner_0XTQ{transform-origin:center;animation:spinner_y6GP .75s linear infinite}@keyframes spinner_y6GP{100%{transform:rotate(360deg)}}</style><path class="spinner_0XTQ" d="M12,23a9.63,9.63,0,0,1-8-9.5,9.51,9.51,0,0,1,6.79-9.1A1.66,1.66,0,0,0,12,2.81h0a1.67,1.67,0,0,0-1.94-1.64A11,11,0,0,0,12,23Z" fill="#62c1e5"/></svg>';
+		
+		createjs.Ticker.paused = false;
 		this.frame_data = {
 			frameCount : 0,
 			gbfFramerateAve : 0,
@@ -101,7 +140,7 @@ class ScreenTester extends ToolBase
 		};
 		window.requestAnimationFrame(
 			() => {
-				this.onFrame(5000)
+				this.onFrame(5000);
 			}
 		);
 	}
@@ -128,7 +167,7 @@ class ScreenTester extends ToolBase
 		{
 			window.requestAnimationFrame(
 				() => {
-					this.onFrame(duration)
+					this.onFrame(duration);
 				}
 			);
 		}
@@ -137,13 +176,15 @@ class ScreenTester extends ToolBase
 	end(browserFramerate, gbfFramerate)
 	{
 		let label, span;
+		// pause animation
+		createjs.Ticker.paused = true;
 		// reset button
 		this.start_button.textContent = "Start Test";
 		this.start_button.disabled = false;
 
 		if(browserFramerate <= 0)
 		{
-			[label, span] = this.create_section(resType);
+			[label, span] = this.create_section("#aa0000");
 			label.textContent = "Error:";
 			span.textContent = "An error occured, try again.";
 			return;
