@@ -68,6 +68,7 @@ class AdvyrntureOptimizer extends ToolBase
 		{combat:58,perception:54,endurance:57,affinity:57,luck:25},
 		{combat:58,perception:56,endurance:57,affinity:59,luck:25},
 		{combat:60,perception:59,endurance:60,affinity:62,luck:26},
+		{combat:62,perception:61,endurance:60,affinity:62,luck:26},
 	]);
 	static c_buddy_maxlevel = 10;
 	static c_buddy_ids = Object.freeze({
