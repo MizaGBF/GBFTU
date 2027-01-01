@@ -110,8 +110,8 @@ class AccountStart extends ToolBase
 		// approximation for the 2 weeks downtime
 		{date:new Date("2026-12-07"), id:40150563},
 		{date:new Date("2026-12-21"), id:40150563},
-		{date:new Date("2027-01-01"), id:40194988},
 		// end of downtime
+		{date:new Date("2027-01-01"), id:40194988},
 	];
 	static c_last_update = "2027-01-01";
 	
